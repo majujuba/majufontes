@@ -68,7 +68,11 @@
   /* cada projeto: retângulo 317px de altura com "cantos de pixel" de 12px, alternando lado */
   .projeto { left: 0; width: 1490px; height: 317px; color: var(--roxo); display: block; }
   .projeto .imagem { position: absolute; top: 0; height: 317px; background: var(--roxo);
-    transition: transform .9s ease; }
+    transition: transform .9s ease;
+    /* cantos recortados (12px) direto no retângulo: sem quadradinhos por cima, não sobra fresta quando ele cresce no hover */
+    clip-path: polygon(12px 0, calc(100% - 12px) 0, calc(100% - 12px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 12px), 0 calc(100% - 12px), 0 12px, 12px 12px); }
+  html:not(.celular) .projeto .imagem::before, html:not(.celular) .projeto .imagem::after,
+  html:not(.celular) .projeto .imagem > .c1, html:not(.celular) .projeto .imagem > .c2 { display: none; }
   .projeto.esq .imagem { left: 53px; width: 988px; }
   .projeto.dir .imagem { left: 428px; width: 1015px; }
   .projeto .imagem::before, .projeto .imagem::after, .projeto .imagem > .c1, .projeto .imagem > .c2 {
