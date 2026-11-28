@@ -343,7 +343,7 @@
 /* computador: o roxo por cima de cada gif some em pixels a partir do mouse quando ele entra no retângulo,
    e volta (também em pixels, a partir de onde o mouse saiu) quando ele sai */
 (() => {
-  const html = document.documentElement, LADO = 14, DURA = 900, ESPALHA = 0.22, COR = '#3F3166';
+  const html = document.documentElement, LADO = 14, DURA = 900, ESPALHA = 0.22, COR = ['#3F3166', '#7E62CC'];   // gradiente da esquerda (0%) para a direita (100%)
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.projeto').forEach(proj => {
     const img = proj.querySelector('.imagem'), tela = img.querySelector('.veu');
@@ -363,7 +363,8 @@
     }
     function desenha() {
       ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = COR;
+      const g = ctx.createLinearGradient(0, 0, W, 0); g.addColorStop(0, COR[0]); g.addColorStop(1, COR[1]);
+      ctx.fillStyle = g;
       for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++)
         if (cheio[j * nx + i]) ctx.fillRect(i * LADO, j * LADO, LADO + .5, LADO + .5);
     }
