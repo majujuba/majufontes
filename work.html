@@ -349,24 +349,24 @@
     const img = proj.querySelector('.imagem'), tela = img.querySelector('.veu');
     if (!tela) return;
     const ctx = tela.getContext('2d');
-    let W = 0, H = 0, nx = 0, ny = 0, cheio = [], quadro = 0;
+    let dpr = 1, W = 0, H = 0, nx = 0, ny = 0, cheio = [], quadro = 0;
     function prepara() {
       const w = img.offsetWidth, h = img.offsetHeight;
       if (w === W && h === H) return;
       W = w; H = h;
-      const dpr = Math.min(2, devicePixelRatio || 1);
+      dpr = Math.min(2, devicePixelRatio || 1);
       tela.width = Math.ceil(W * dpr); tela.height = Math.ceil(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);   // desenha em pixels inteiros da tela: sem frestas entre os quadrados
       nx = Math.ceil(W / LADO); ny = Math.ceil(H / LADO);
       cheio = new Array(nx * ny).fill(true);
       desenha();
     }
     function desenha() {
-      ctx.clearRect(0, 0, W, H);
-      const g = ctx.createLinearGradient(0, 0, W, 0); g.addColorStop(0, COR[0]); g.addColorStop(1, COR[1]);
+      ctx.clearRect(0, 0, tela.width, tela.height);
+      const g = ctx.createLinearGradient(0, 0, tela.width, 0); g.addColorStop(0, COR[0]); g.addColorStop(1, COR[1]);
       ctx.fillStyle = g;
       for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++)
-        if (cheio[j * nx + i]) ctx.fillRect(i * LADO, j * LADO, LADO + .5, LADO + .5);
+        if (cheio[j * nx + i]) { const x = Math.floor(i * LADO * dpr), y = Math.floor(j * LADO * dpr); ctx.fillRect(x, y, Math.floor((i + 1) * LADO * dpr) - x, Math.floor((j + 1) * LADO * dpr) - y); }
     }
     // ponto do mouse dentro do retângulo, em px da página (a composição pode estar em escala: celular.js)
     function ponto(e) {
