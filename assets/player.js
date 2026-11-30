@@ -29,7 +29,7 @@
   .player-linha { position: relative; flex: 1; height: clamp(14px, 1.8vw, 24px); cursor: pointer; touch-action: none; }
   .player-linha svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .player-bola { position: absolute; top: 50%; width: clamp(9px, 1.3vw, 18px); aspect-ratio: 1; border-radius: 50%; background: #8AADDC;
-    transform: translate(-50%, -50%); filter: url(#player-aspero); pointer-events: none; }
+    transform: translate(-50%, -50%); filter: url(#player-aspero); }   /* recebe o mouse: o cursor vira a bolinha de "segurar" */
   .player-tempo { flex: none; font: 500 clamp(12px, 1.7vw, 24px)/1 'Pixelify Sans', monospace; color: #3F3166; letter-spacing: .04em;
     font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: right; }
   .player-som.mudo .ondas { opacity: 0; }
@@ -43,7 +43,7 @@
   .vol-trilho { top: 0; bottom: 0; background: #8AADDC; }
   .vol-cheio { bottom: 0; height: 100%; background: #7E62CC; }
   .vol-bola { position: absolute; left: 50%; bottom: 100%; width: 100%; aspect-ratio: 1; border-radius: 50%; background: #3F3166;
-    transform: translate(-50%, 50%); filter: url(#player-aspero); pointer-events: none; z-index: 1; }
+    transform: translate(-50%, 50%); filter: url(#player-aspero); z-index: 1; }
   `;
   document.head.appendChild(css);
 
@@ -81,12 +81,12 @@
           <path class="resto" d="M4 10 H996" stroke="${LILAS}" stroke-width="6" stroke-linecap="round" fill="none" filter="url(#player-aspero)"/>
           <path class="feito" d="M4 10 H996" stroke="${ESCURO}" stroke-width="6" stroke-linecap="round" fill="none" filter="url(#player-aspero)"/>
         </svg>
-        <span class="player-bola"></span>
+        <span class="player-bola" data-cursor="segurar"></span>
       </div>
       <span class="player-tempo">0:00</span>
       <div class="player-volume"><button class="player-som" type="button" aria-label="tirar o som">${iconeSom}</button>
         <div class="player-vol" role="slider" tabindex="0" aria-label="volume" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
-          <span class="vol-trilho"></span><span class="vol-cheio"></span><span class="vol-bola"></span></div></div>`;
+          <span class="vol-trilho"></span><span class="vol-cheio"></span><span class="vol-bola" data-cursor="segurar"></span></div></div>`;
     caixa.appendChild(barra);
 
     const btPlay = barra.querySelector('.player-play'), linha = barra.querySelector('.player-linha'),
