@@ -33,6 +33,17 @@
   .player-tempo { flex: none; font: 500 clamp(12px, 1.7vw, 24px)/1 'Pixelify Sans', monospace; color: #3F3166; letter-spacing: .04em;
     font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: right; }
   .player-som.mudo .ondas { opacity: 0; }
+  /* volume: passando o mouse no alto-falante, abre uma linha em pé acima dele (cheio = lilás, embaixo; vazio = azul; bolinha roxo-escuro) */
+  .player-volume { position: relative; flex: none; display: grid; place-items: center; }
+  .player-vol { position: absolute; left: 50%; bottom: 100%; width: clamp(18px, 2vw, 26px); height: clamp(70px, 8vw, 110px); margin-bottom: 6px;
+    transform: translateX(-50%); cursor: pointer; touch-action: none; opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s; }
+  .player-volume:hover .player-vol, .player-volume:focus-within .player-vol, .player-vol.arrastando { opacity: 1; visibility: visible; }
+  .player-vol::after { content: ""; position: absolute; left: -10px; right: -10px; top: 0; bottom: -10px; }
+  .vol-trilho, .vol-cheio { position: absolute; left: 50%; width: 32%; transform: translateX(-50%); border-radius: 99px; filter: url(#player-aspero); }
+  .vol-trilho { top: 0; bottom: 0; background: #8AADDC; }
+  .vol-cheio { bottom: 0; height: 100%; background: #7E62CC; }
+  .vol-bola { position: absolute; left: 50%; bottom: 100%; width: 100%; aspect-ratio: 1; border-radius: 50%; background: #3F3166;
+    transform: translate(-50%, 50%); filter: url(#player-aspero); pointer-events: none; z-index: 1; }
   `;
   document.head.appendChild(css);
 
@@ -73,7 +84,9 @@
         <span class="player-bola"></span>
       </div>
       <span class="player-tempo">0:00</span>
-      <button class="player-som" type="button" aria-label="tirar o som">${iconeSom}</button>`;
+      <div class="player-volume"><button class="player-som" type="button" aria-label="tirar o som">${iconeSom}</button>
+        <div class="player-vol" role="slider" tabindex="0" aria-label="volume" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <span class="vol-trilho"></span><span class="vol-cheio"></span><span class="vol-bola"></span></div></div>`;
     caixa.appendChild(barra);
 
     const btPlay = barra.querySelector('.player-play'), linha = barra.querySelector('.player-linha'),
@@ -101,12 +114,44 @@
     ['play', 'pause', 'ended'].forEach(ev => v.addEventListener(ev, estado));
     ['timeupdate', 'loadedmetadata', 'durationchange', 'seeked'].forEach(ev => v.addEventListener(ev, atualiza));
 
+    // volume: o alto-falante liga/desliga o som; a linha em pé acima dele controla o volume (arrastar, clicar ou setas)
+    const vol = barra.querySelector('.player-vol'), volCheio = vol.querySelector('.vol-cheio'), volBola = vol.querySelector('.vol-bola');
+    const mostraVolume = () => {
+      const n = v.muted ? 0 : v.volume;
+      volCheio.style.height = (n * 100) + '%';
+      volBola.style.bottom = (n * 100) + '%';
+      vol.setAttribute('aria-valuenow', String(Math.round(n * 100)));
+      btSom.classList.toggle('mudo', n === 0);
+      btSom.setAttribute('aria-label', n === 0 ? 'ligar o som' : 'tirar o som');
+    };
+    v.addEventListener('volumechange', mostraVolume);
     btSom.addEventListener('click', e => {
       e.stopPropagation();
-      v.muted = !v.muted;
-      btSom.classList.toggle('mudo', v.muted);
-      btSom.setAttribute('aria-label', v.muted ? 'ligar o som' : 'tirar o som');
+      if (v.muted || v.volume === 0) { v.muted = false; if (v.volume === 0) v.volume = 1; } else v.muted = true;
     });
+    const volumePara = e => {
+      const r = vol.getBoundingClientRect(), n = Math.min(1, Math.max(0, (r.bottom - e.clientY) / r.height));
+      v.volume = n; v.muted = n === 0;
+    };
+    vol.addEventListener('pointerdown', e => {
+      e.stopPropagation(); e.preventDefault();
+      vol.setPointerCapture(e.pointerId); vol.classList.add('arrastando');
+      volumePara(e);
+      const move = ev => volumePara(ev);
+      const solta = () => { vol.classList.remove('arrastando'); vol.removeEventListener('pointermove', move); vol.removeEventListener('pointerup', solta); vol.removeEventListener('pointercancel', solta); };
+      vol.addEventListener('pointermove', move);
+      vol.addEventListener('pointerup', solta);
+      vol.addEventListener('pointercancel', solta);
+    });
+    vol.addEventListener('click', e => e.stopPropagation());
+    vol.addEventListener('keydown', e => {
+      const passo = { ArrowUp: .1, ArrowRight: .1, ArrowDown: -.1, ArrowLeft: -.1 }[e.key];
+      if (passo === undefined) return;
+      e.preventDefault();
+      const n = Math.min(1, Math.max(0, (v.muted ? 0 : v.volume) + passo));
+      v.volume = n; v.muted = n === 0;
+    });
+    mostraVolume();
 
     // arrastar / clicar na linha
     const vaiPara = e => {
