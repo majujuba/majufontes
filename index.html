@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="assets/cursor-trail.css" media="print" onload="this.media='all'" data-espera>
 <!-- barra de rolagem personalizada (trilho cinza, barra roxa áspera) -->
 <link rel="stylesheet" href="assets/barra-rolagem.css" media="print" onload="this.media='all'" data-espera>
-<link rel="stylesheet" href="assets/celular.css">
+<link rel="stylesheet" href="assets/celular.css" media="print" onload="this.media='all'" data-espera>
 <!-- transição de pixels que se dissolvem, da Home para a about (precisa ficar no head) -->
 <script src="assets/transicao-dissolve.js" defer></script><script src="assets/barras-celular.js"></script><style>
   :root {
@@ -299,6 +299,8 @@
     // folhas de estilo carregadas sem bloquear (data-espera): a tela só sai depois delas, para nada aparecer sem estilo
     const estilos = Promise.all([...document.querySelectorAll('link[data-espera]')].map(l =>
       l.media === 'all' ? null : new Promise(r => { l.addEventListener('load', r, { once: true }); l.addEventListener('error', r, { once: true }); })));
+    // quando os estilos chegam, as medidas feitas antes (pilha dos cards, rodapé) são refeitas como num redimensionamento
+    estilos.then(() => dispatchEvent(new Event('resize')));
     const fontes = estilos.then(() => new Promise(r => requestAnimationFrame(r)))
       .then(() => document.fonts && document.fonts.ready ? document.fonts.ready : null);
     // limite: as folhas têm até 4 s; depois delas, as fontes até 1,5 s (como antes)

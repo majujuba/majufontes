@@ -796,10 +796,28 @@ function calculaCaminho(s,W,H){
    tela de carregamento). Se o Worker não puder ser criado, calcula aqui mesmo, como antes. */
 var caminhoPronto;   // var: é preenchida antes desta linha (no começo da página)
 async function preparaCaminho(){
-  const img = new Image();
-  img.src = traco.getAttribute('href');
-  await img.decode();
   const ESC = 0.5;                                   // resolução de trabalho
+  const href = traco.getAttribute('href');
+  /* desempenho: tudo fora da linha principal — abrir a imagem do traço, reduzir, ler os pixels e calcular o caminho
+     (antes, abrir e ler a imagem grande travava a página por alguns décimos de segundo enquanto ela carregava) */
+  if(typeof OffscreenCanvas !== 'undefined' && typeof createImageBitmap === 'function'){
+    try{
+      const codigo = 'const INICIO='+JSON.stringify(INICIO)+',CANETAS='+JSON.stringify(CANETAS)+';'+calculaCaminho.toString()+
+        ';onmessage=async e=>{const bmp=await createImageBitmap(await (await fetch(e.data.href)).blob());'+
+        'const W=Math.round(bmp.width*e.data.ESC),H=Math.round(bmp.height*e.data.ESC);'+
+        'const c=new OffscreenCanvas(W,H).getContext("2d",{willReadFrequently:true});c.drawImage(bmp,0,0,W,H);bmp.close();'+
+        'postMessage(Object.assign({W:W,H:H},calculaCaminho(c.getImageData(0,0,W,H).data,W,H)));};';
+      const url = URL.createObjectURL(new Blob([codigo],{type:'text/javascript'}));
+      const tr = new Worker(url);
+      const r = await new Promise((ok,erro)=>{ tr.onmessage = e=>ok(e.data); tr.onerror = erro; tr.postMessage({href, ESC}); });
+      tr.terminate(); URL.revokeObjectURL(url);
+      if(r && r.pecas) return r;
+    }catch(e){}
+  }
+  // reserva (navegador sem OffscreenCanvas): o jeito anterior
+  const img = new Image();
+  img.src = href;
+  await img.decode();
   const W = Math.round(img.naturalWidth*ESC), H = Math.round(img.naturalHeight*ESC);
   const leitor = document.createElement('canvas'); leitor.width = W; leitor.height = H;
   const lctx = leitor.getContext('2d', {willReadFrequently:true});
