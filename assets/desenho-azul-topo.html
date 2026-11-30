@@ -575,7 +575,9 @@ const desloca = document.getElementById('desloca');
 const TOQUE = matchMedia("(hover: none), (pointer: coarse)").matches;
 const ONDA_INTERVALO = TOQUE ? 66 : 33;   // celular: a linha volta a ondular (pedido dela), a ~15 quadros/s para não pesar; parada enquanto a página rola
 let visivel = true, rodando = false, ultimaOnda = -1e9;
-function liga(){ if(!rodando){ rodando = true; requestAnimationFrame(quadro); } }
+/* desempenho: com "?esperar" (atrás da tela de carregamento), a animação só começa no "comecar" — antes ela rodava escondida, gastando processamento justo no carregamento */
+let aguardando = /[?&]esperar/.test(location.search) && window.parent !== window;
+function liga(){ if(aguardando) return; if(!rodando){ rodando = true; requestAnimationFrame(quadro); } }
 if('IntersectionObserver' in window){
   new IntersectionObserver(es => { visivel = es[es.length-1].isIntersecting; if(visivel) liga(); })
     .observe(document.documentElement);
@@ -624,6 +626,7 @@ if(!SEM_DESENHO && !jaPronta) caminhoPronto = preparaCaminho();
 let comecou = false;
 function comecar(){
   if(comecou) return; comecou = true;
+  aguardando = false; liga();
   if(!jaPronta) desenhaTraco();
   else document.documentElement.classList.remove('esconde-inicio');
 }
