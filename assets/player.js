@@ -17,20 +17,20 @@
   css.textContent = `
   .player { position: absolute; inset: 0; z-index: 0; }   /* z-index 0: os cantos recortados do bloco continuam por cima */
   .player > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
-  .player-barra { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; align-items: center; gap: 2.2%;
-    padding: 5% 3% 2.4%; background: linear-gradient(to top, rgba(236,236,240,.85), rgba(236,236,240,.45) 55%, rgba(236,236,240,0));
+  .player-barra { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; align-items: center; gap: 1.8%;
+    padding: 2.4% 3% 1.2%; background: linear-gradient(to top, rgba(236,236,240,.8), rgba(236,236,240,.35) 45%, rgba(236,236,240,0) 80%);
     transition: opacity .35s ease; user-select: none; -webkit-user-select: none; }
   .player.tocando:not(.mexendo) .player-barra { opacity: 0; }
   .player-barra button { all: unset; cursor: pointer; display: grid; place-items: center; flex: none; }
   .player-barra button:focus-visible, .player-linha:focus-visible { outline: 2px solid #3F3166; outline-offset: 3px; border-radius: 4px; }
   .player-barra svg { display: block; overflow: visible; }
-  .player-play svg { width: clamp(16px, 2.6vw, 38px); height: clamp(18px, 2.9vw, 42px); }
-  .player-som svg { width: clamp(20px, 3vw, 44px); height: clamp(18px, 2.7vw, 40px); }
-  .player-linha { position: relative; flex: 1; height: clamp(18px, 2.6vw, 36px); cursor: pointer; touch-action: none; }
+  .player-play svg { width: clamp(12px, 1.8vw, 26px); height: clamp(14px, 2vw, 29px); }
+  .player-som svg { width: clamp(15px, 2.1vw, 30px); height: clamp(14px, 1.9vw, 27px); }
+  .player-linha { position: relative; flex: 1; height: clamp(14px, 1.8vw, 24px); cursor: pointer; touch-action: none; }
   .player-linha svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .player-bola { position: absolute; top: 50%; width: clamp(12px, 1.9vw, 26px); aspect-ratio: 1; border-radius: 50%; background: #8AADDC;
+  .player-bola { position: absolute; top: 50%; width: clamp(9px, 1.3vw, 18px); aspect-ratio: 1; border-radius: 50%; background: #8AADDC;
     transform: translate(-50%, -50%); filter: url(#player-aspero); pointer-events: none; }
-  .player-tempo { flex: none; font: 500 clamp(15px, 2.4vw, 34px)/1 'Pixelify Sans', monospace; color: #3F3166; letter-spacing: .04em;
+  .player-tempo { flex: none; font: 500 clamp(12px, 1.7vw, 24px)/1 'Pixelify Sans', monospace; color: #3F3166; letter-spacing: .04em;
     font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: right; }
   .player-som.mudo .ondas { opacity: 0; }
   `;
