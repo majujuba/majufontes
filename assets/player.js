@@ -1,0 +1,146 @@
+/* PLAYER PRÓPRIO DOS VÍDEOS COM SOM (video.abertura: A Substância, Gorducha)
+   No lugar dos controles do navegador: play/pausa, linha do tempo ondulada (parte assistida roxo-escuro, resto lilás,
+   bolinha azul que dá para arrastar), tempo em fonte de pixel e botão de som — tudo com o contorno "desenhado à mão"
+   (filtro de ruído), sobre um degradê claro na parte de baixo do vídeo. Sem JavaScript, ficam os controles do navegador. */
+(() => {
+  const videos = [...document.querySelectorAll('video.abertura')];
+  if (!videos.length) return;
+
+  if (!document.querySelector('link[href*="Pixelify+Sans"]')) {
+    const f = document.createElement('link');
+    f.rel = 'stylesheet';
+    f.href = 'https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500&display=swap';
+    document.head.appendChild(f);
+  }
+
+  const css = document.createElement('style');
+  css.textContent = `
+  .player { position: absolute; inset: 0; z-index: 0; }   /* z-index 0: os cantos recortados do bloco continuam por cima */
+  .player > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+  .player-barra { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; align-items: center; gap: 2.2%;
+    padding: 5% 3% 2.4%; background: linear-gradient(to top, rgba(236,236,240,.85), rgba(236,236,240,.45) 55%, rgba(236,236,240,0));
+    transition: opacity .35s ease; user-select: none; -webkit-user-select: none; }
+  .player.tocando:not(.mexendo) .player-barra { opacity: 0; }
+  .player-barra button { all: unset; cursor: pointer; display: grid; place-items: center; flex: none; }
+  .player-barra button:focus-visible, .player-linha:focus-visible { outline: 2px solid #3F3166; outline-offset: 3px; border-radius: 4px; }
+  .player-barra svg { display: block; overflow: visible; }
+  .player-play svg { width: clamp(16px, 2.6vw, 38px); height: clamp(18px, 2.9vw, 42px); }
+  .player-som svg { width: clamp(20px, 3vw, 44px); height: clamp(18px, 2.7vw, 40px); }
+  .player-linha { position: relative; flex: 1; height: clamp(18px, 2.6vw, 36px); cursor: pointer; touch-action: none; }
+  .player-linha svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .player-bola { position: absolute; top: 50%; width: clamp(12px, 1.9vw, 26px); aspect-ratio: 1; border-radius: 50%; background: #8AADDC;
+    transform: translate(-50%, -50%); filter: url(#player-aspero); pointer-events: none; }
+  .player-tempo { flex: none; font: 500 clamp(15px, 2.4vw, 34px)/1 'Pixelify Sans', monospace; color: #3F3166; letter-spacing: .04em;
+    font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: right; }
+  .player-som.mudo .ondas { opacity: 0; }
+  `;
+  document.head.appendChild(css);
+
+  // filtro do contorno "à mão" (uma vez por página)
+  const defs = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  defs.setAttribute('width', '0'); defs.setAttribute('height', '0'); defs.setAttribute('aria-hidden', 'true');
+  defs.style.position = 'absolute';
+  defs.innerHTML = `<filter id="player-aspero" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1300" height="300">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/>
+    <feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>`;
+  document.body.appendChild(defs);
+
+  const AZUL = '#8AADDC', ESCURO = '#3F3166', LILAS = '#7E62CC';
+  const iconePlay = `<svg viewBox="0 0 30 34"><path d="M3 2 L28 17 L3 32 Z" fill="${AZUL}" stroke="${AZUL}" stroke-width="3" stroke-linejoin="round" filter="url(#player-aspero)"/></svg>`;
+  const iconePausa = `<svg viewBox="0 0 30 34"><g stroke="${AZUL}" stroke-width="5" stroke-linecap="round" filter="url(#player-aspero)"><path d="M6 3 V31"/><path d="M24 3 V31"/></g></svg>`;
+  const iconeSom = `<svg viewBox="0 0 44 40"><path d="M3 14 H11 L22 4 V36 L11 26 H3 Z" fill="${AZUL}" stroke="${AZUL}" stroke-width="3" stroke-linejoin="round" filter="url(#player-aspero)"/>
+    <g class="ondas" fill="none" stroke="${AZUL}" stroke-width="3.4" stroke-linecap="round" filter="url(#player-aspero)"><path d="M28 14 Q32 20 28 26"/><path d="M34 9 Q42 20 34 31"/></g></svg>`;
+
+  const tempo = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+  videos.forEach(v => {
+    v.removeAttribute('controls');
+    const caixa = document.createElement('div');
+    caixa.className = 'player';
+    v.parentNode.insertBefore(caixa, v);
+    caixa.appendChild(v);
+
+    const barra = document.createElement('div');
+    barra.className = 'player-barra';
+    barra.innerHTML = `
+      <button class="player-play" type="button" aria-label="tocar">${iconePlay}</button>
+      <div class="player-linha" role="slider" tabindex="0" aria-label="posição do vídeo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <svg viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true">
+          <defs><clipPath id="assistido-${Math.random().toString(36).slice(2)}"><rect x="0" y="0" width="0" height="20"/></clipPath></defs>
+          <path class="resto" d="M4 10 H996" stroke="${LILAS}" stroke-width="6" stroke-linecap="round" fill="none" filter="url(#player-aspero)"/>
+          <path class="feito" d="M4 10 H996" stroke="${ESCURO}" stroke-width="6" stroke-linecap="round" fill="none" filter="url(#player-aspero)"/>
+        </svg>
+        <span class="player-bola"></span>
+      </div>
+      <span class="player-tempo">0:00</span>
+      <button class="player-som" type="button" aria-label="tirar o som">${iconeSom}</button>`;
+    caixa.appendChild(barra);
+
+    const btPlay = barra.querySelector('.player-play'), linha = barra.querySelector('.player-linha'),
+      clip = barra.querySelector('clipPath'), rect = clip.querySelector('rect'), feito = barra.querySelector('.feito'),
+      bola = barra.querySelector('.player-bola'), txt = barra.querySelector('.player-tempo'), btSom = barra.querySelector('.player-som');
+    feito.setAttribute('clip-path', `url(#${clip.id})`);
+
+    const atualiza = () => {
+      const d = v.duration || 0, p = d ? v.currentTime / d : 0;
+      rect.setAttribute('width', String(p * 1000));
+      bola.style.left = (p * 100) + '%';
+      linha.setAttribute('aria-valuenow', String(Math.round(p * 100)));
+      txt.textContent = tempo(v.currentTime > 0 || !d ? v.currentTime : d);
+    };
+    const estado = () => {
+      const tocando = !v.paused && !v.ended;
+      btPlay.innerHTML = tocando ? iconePausa : iconePlay;
+      btPlay.setAttribute('aria-label', tocando ? 'pausar' : 'tocar');
+      caixa.classList.toggle('tocando', tocando);
+    };
+    const alterna = () => { if (v.paused || v.ended) v.play().catch(() => {}); else v.pause(); };
+
+    btPlay.addEventListener('click', e => { e.stopPropagation(); alterna(); });
+    v.addEventListener('click', alterna);
+    ['play', 'pause', 'ended'].forEach(ev => v.addEventListener(ev, estado));
+    ['timeupdate', 'loadedmetadata', 'durationchange', 'seeked'].forEach(ev => v.addEventListener(ev, atualiza));
+
+    btSom.addEventListener('click', e => {
+      e.stopPropagation();
+      v.muted = !v.muted;
+      btSom.classList.toggle('mudo', v.muted);
+      btSom.setAttribute('aria-label', v.muted ? 'ligar o som' : 'tirar o som');
+    });
+
+    // arrastar / clicar na linha
+    const vaiPara = e => {
+      const r = linha.getBoundingClientRect(), p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      if (v.duration) { v.currentTime = p * v.duration; atualiza(); }
+    };
+    linha.addEventListener('pointerdown', e => {
+      e.stopPropagation();
+      linha.setPointerCapture(e.pointerId);
+      vaiPara(e);
+      const move = ev => vaiPara(ev);
+      const solta = () => { linha.removeEventListener('pointermove', move); linha.removeEventListener('pointerup', solta); linha.removeEventListener('pointercancel', solta); };
+      linha.addEventListener('pointermove', move);
+      linha.addEventListener('pointerup', solta);
+      linha.addEventListener('pointercancel', solta);
+    });
+    linha.addEventListener('click', e => e.stopPropagation());
+    linha.addEventListener('keydown', e => {
+      if (!v.duration) return;
+      if (e.key === 'ArrowRight') { v.currentTime = Math.min(v.duration, v.currentTime + 5); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { v.currentTime = Math.max(0, v.currentTime - 5); e.preventDefault(); }
+    });
+
+    // enquanto toca, a barra some; volta quando o mouse mexe (ou ao tocar a tela) e some de novo depois de 2 s parada
+    let espera = 0;
+    const mostra = () => {
+      caixa.classList.add('mexendo');
+      clearTimeout(espera);
+      espera = setTimeout(() => caixa.classList.remove('mexendo'), 2000);
+    };
+    caixa.addEventListener('pointermove', mostra);
+    caixa.addEventListener('pointerdown', mostra);
+    caixa.addEventListener('focusin', mostra);
+
+    estado(); atualiza();
+  });
+})();
