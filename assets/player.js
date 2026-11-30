@@ -18,7 +18,7 @@
   .player { position: absolute; inset: 0; z-index: 0; }   /* z-index 0: os cantos recortados do bloco continuam por cima */
   .player > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
   .player-barra { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; align-items: center; gap: 1.8%;
-    padding: 2.4% 3% 1.2%; background: linear-gradient(to top, rgba(236,236,240,.8), rgba(236,236,240,.35) 45%, rgba(236,236,240,0) 80%);
+    padding: 2.4% 3% 1.2%;
     transition: opacity .35s ease; user-select: none; -webkit-user-select: none; }
   .player.tocando:not(.mexendo) .player-barra { opacity: 0; }
   .player-barra button { all: unset; cursor: pointer; display: grid; place-items: center; flex: none; }
