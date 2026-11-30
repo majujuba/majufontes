@@ -21,6 +21,17 @@
     padding: 2.4% 3% 1.2%;
     transition: opacity .35s ease; user-select: none; -webkit-user-select: none; }
   .player.tocando:not(.mexendo) .player-barra { opacity: 0; }
+  /* iPhone: o vídeo tocando é desenhado numa camada própria e cobria parte da barra; aqui a barra ganha a própria camada, por cima */
+  .player > video { z-index: 0; }
+  .player-barra { transform: translateZ(0); -webkit-transform: translateZ(0); }
+  html.celular .player-barra { padding-bottom: 10px; }
+  /* play grande no meio do vídeo (parado): deixa claro que é um vídeo e que dá para tocar */
+  .player-grande { all: unset; position: absolute; left: 50%; top: 50%; z-index: 4; transform: translate(-50%, -50%) translateZ(0); cursor: pointer;
+    width: clamp(84px, 13vw, 160px); aspect-ratio: 1; display: grid; place-items: center; transition: opacity .3s ease, transform .3s ease; }
+  .player-grande:hover { transform: translate(-50%, -50%) translateZ(0) scale(1.06); }
+  .player-grande:focus-visible { outline: 2px solid #3F3166; outline-offset: 4px; border-radius: 50%; }
+  .player-grande svg { width: 100%; height: 100%; overflow: visible; }
+  .player.tocando .player-grande { opacity: 0; pointer-events: none; }
   .player-barra button { all: unset; cursor: pointer; display: grid; place-items: center; flex: none; }
   .player-barra button:focus-visible, .player-linha:focus-visible { outline: 2px solid #3F3166; outline-offset: 3px; border-radius: 4px; }
   .player-barra svg { display: block; overflow: visible; }
@@ -88,6 +99,10 @@
         <div class="player-vol" role="slider" tabindex="0" aria-label="volume" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
           <span class="vol-trilho"></span><span class="vol-cheio"></span><span class="vol-bola" data-cursor="segurar"></span></div></div>`;
     caixa.appendChild(barra);
+    const grande = document.createElement("button");
+    grande.type = "button"; grande.className = "player-grande"; grande.setAttribute("aria-label", "tocar o vídeo"); grande.dataset.cursor = "link";
+    grande.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="${ESCURO}" fill-opacity=".55" stroke="${AZUL}" stroke-width="4" filter="url(#player-aspero)"/><path d="M40 30 L72 50 L40 70 Z" fill="${AZUL}" stroke="${AZUL}" stroke-width="5" stroke-linejoin="round" filter="url(#player-aspero)"/></svg>`;
+    caixa.appendChild(grande);
 
     const btPlay = barra.querySelector('.player-play'), linha = barra.querySelector('.player-linha'),
       clip = barra.querySelector('clipPath'), rect = clip.querySelector('rect'), feito = barra.querySelector('.feito'),
@@ -110,6 +125,7 @@
     const alterna = () => { if (v.paused || v.ended) v.play().catch(() => {}); else v.pause(); };
 
     btPlay.addEventListener('click', e => { e.stopPropagation(); alterna(); });
+    grande.addEventListener('click', e => { e.stopPropagation(); alterna(); });
     v.addEventListener('click', alterna);
     ['play', 'pause', 'ended'].forEach(ev => v.addEventListener(ev, estado));
     ['timeupdate', 'loadedmetadata', 'durationchange', 'seeked'].forEach(ev => v.addEventListener(ev, atualiza));
