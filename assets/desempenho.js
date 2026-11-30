@@ -116,6 +116,7 @@
   estrela.setAttribute('role', 'button');
   estrela.setAttribute('tabindex', '0');
   estrela.setAttribute('aria-label', 'voltar ao topo da página');
+  estrela.setAttribute('alt', 'voltar ao topo da página');   // alt vazio marcava a imagem como decorativa, o que contradiz o papel de botão
   estrela.setAttribute('title', 'voltar ao topo');
   estrela.style.cursor = 'pointer';
   const calmo = matchMedia('(prefers-reduced-motion: reduce)');
