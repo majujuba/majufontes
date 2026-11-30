@@ -58,6 +58,27 @@
     html.style.setProperty('--margem-header-dir', cel ? '0px' : (W * 0.042 - 51) + 'px');
     window.escalaPagina = k;
     fator = null;
+    iframesSemZoom(cel);
+  }
+  /* FLORES (iframes) NO SAFARI: o Safari erra o tamanho do conteúdo de um iframe que está dentro de algo com zoom
+     (a flor fica menor e sobra um retângulo branco). Aqui cada iframe da composição "desfaz" o zoom (zoom 1/k) e
+     recebe posição e tamanho já multiplicados pela escala — o resultado na tela é o mesmo, mas o iframe em si fica sem zoom,
+     o que funciona igual no Safari, no Chrome e no Firefox. */
+  function iframesSemZoom(cel) {
+    var lista = document.querySelectorAll('.frame iframe');
+    for (var i = 0; i < lista.length; i++) {
+      var f = lista[i];
+      if (f.__estilo === undefined) f.__estilo = f.style.cssText;
+      f.style.cssText = f.__estilo;
+      if (cel || k === 1) continue;
+      var cs = getComputedStyle(f), novo = {};
+      ['left', 'top', 'width', 'height', 'marginLeft', 'marginTop'].forEach(function (p) {
+        var v = cs[p];
+        if (/px$/.test(v)) novo[p] = parseFloat(v) * k + 'px';
+      });
+      f.style.zoom = String(1 / k);
+      for (var p in novo) f.style[p] = novo[p];
+    }
   }
   // quanto multiplicar uma medida do getBoundingClientRect (de algo dentro de .frame) para ter px da janela
   function multiplicador() {
