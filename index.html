@@ -8,17 +8,18 @@
 <title>maju. — designer</title>
 <!-- The Seasons (Adobe Fonts) + Pixelify Sans (Google Fonts). Cambria vem do sistema (Windows). -->
 <link rel="preconnect" href="https://use.typekit.net" crossorigin><link rel="preconnect" href="https://p.typekit.net" crossorigin>
-<link rel="stylesheet" href="https://use.typekit.net/npm1tms.css">
+<!-- desempenho: na Home as folhas de estilo não bloqueiam o primeiro desenho (a tela de carregamento cobre tudo e só sai quando elas chegam) -->
+<link rel="stylesheet" href="https://use.typekit.net/npm1tms.css" media="print" onload="this.media='all'" data-espera><noscript><link rel="stylesheet" href="https://use.typekit.net/npm1tms.css"></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap"></noscript>
 <!-- cursor com rastro de pixels (assets/cursor-trail.css + .js) -->
-<link rel="stylesheet" href="assets/cursor-trail.css">
+<link rel="stylesheet" href="assets/cursor-trail.css" media="print" onload="this.media='all'" data-espera>
 <!-- barra de rolagem personalizada (trilho cinza, barra roxa áspera) -->
-<link rel="stylesheet" href="assets/barra-rolagem.css">
+<link rel="stylesheet" href="assets/barra-rolagem.css" media="print" onload="this.media='all'" data-espera>
 <link rel="stylesheet" href="assets/celular.css">
 <!-- transição de pixels que se dissolvem, da Home para a about (precisa ficar no head) -->
-<script src="assets/transicao-dissolve.js"></script><script src="assets/barras-celular.js"></script><style>
+<script src="assets/transicao-dissolve.js" defer></script><script src="assets/barras-celular.js"></script><style>
   :root {
     --roxo: #3F3166;
     --azul: #84A9D9;
@@ -295,8 +296,14 @@
   let chamou = false;
   const pronto1 = () => { if (!chamou) { chamou = true; pronto(); } };
   const depoisDoHtml = () => {
-    const fontes = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-    Promise.race([fontes, new Promise(r => setTimeout(r, 1500))]).then(pronto1);
+    // folhas de estilo carregadas sem bloquear (data-espera): a tela só sai depois delas, para nada aparecer sem estilo
+    const estilos = Promise.all([...document.querySelectorAll('link[data-espera]')].map(l =>
+      l.media === 'all' ? null : new Promise(r => { l.addEventListener('load', r, { once: true }); l.addEventListener('error', r, { once: true }); })));
+    const fontes = estilos.then(() => new Promise(r => requestAnimationFrame(r)))
+      .then(() => document.fonts && document.fonts.ready ? document.fonts.ready : null);
+    // limite: as folhas têm até 4 s; depois delas, as fontes até 1,5 s (como antes)
+    Promise.race([estilos, new Promise(r => setTimeout(r, 4000))])
+      .then(() => Promise.race([fontes, new Promise(r => setTimeout(r, 1500))])).then(pronto1);
   };
   if (document.readyState !== 'loading') depoisDoHtml(); else addEventListener('DOMContentLoaded', depoisDoHtml);
   setTimeout(sair, MAXIMO);
@@ -328,25 +335,25 @@
 
     <div class="abs pilha fade-in-element tilt-3d-container">
     <a class="card tilt-3d roxo" style="--i:0" href="work-tiposp.html">
-      <img decoding="async" loading="lazy" class="abs foto" src="assets/card-tiposp.webp" srcset="assets/card-tiposp-820.webp 820w, assets/card-tiposp.webp 1626w" sizes="(max-width: 760px) 100vw, 813px" alt="TipoSP">
+      <img decoding="async" loading="lazy" class="abs foto" src="assets/card-tiposp.webp" srcset="assets/card-tiposp-560.webp 560w, assets/card-tiposp-820.webp 820w, assets/card-tiposp.webp 1626w" sizes="(max-width: 760px) 100vw, 813px" alt="TipoSP">
       <span class="abs nome">TipoSP</span>
       <span class="abs cat">Web Design</span>
       <img decoding="async" class="abs espiral maior" src="assets/espiral-tiposp.svg" alt="">
     </a>
     <a class="card tilt-3d azul" style="--i:1" href="work-gorducha.html">
-      <img decoding="async" loading="lazy" class="abs foto" src="assets/card-gorducha.webp" srcset="assets/card-gorducha-820.webp 820w, assets/card-gorducha.webp 1626w" sizes="(max-width: 760px) 100vw, 813px" alt="Gorducha">
+      <img decoding="async" loading="lazy" class="abs foto" src="assets/card-gorducha.webp" srcset="assets/card-gorducha-560.webp 560w, assets/card-gorducha-820.webp 820w, assets/card-gorducha.webp 1626w" sizes="(max-width: 760px) 100vw, 813px" alt="Gorducha">
       <span class="abs nome" style="font-size:64px">Gorducha</span>
       <span class="abs cat">Tipografia</span>
       <img decoding="async" class="abs espiral" src="assets/espiral-roxa.svg" alt="">
     </a>
     <a class="card tilt-3d roxo" style="--i:2" href="work-vizao.html">
-      <img decoding="async" loading="lazy" class="abs foto" src="assets/card-vizao.webp" srcset="assets/card-vizao-820.webp 820w, assets/card-vizao.webp 1626w" sizes="(max-width: 760px) 100vw, 813px" alt="Vizão">
+      <img decoding="async" loading="lazy" class="abs foto" src="assets/card-vizao.webp" srcset="assets/card-vizao-560.webp 560w, assets/card-vizao-820.webp 820w, assets/card-vizao.webp 1626w" sizes="(max-width: 760px) 100vw, 813px" alt="Vizão">
       <span class="abs nome">Vizão</span>
       <span class="abs cat">Editorial</span>
       <img decoding="async" class="abs espiral" src="assets/espiral-clara.svg" alt="">
     </a>
     <a class="card tilt-3d azul" style="--i:3" href="work-dengo.html">
-      <img decoding="async" loading="lazy" class="abs foto" src="assets/card-dengo.webp" srcset="assets/card-dengo-820.webp 820w, assets/card-dengo.webp 1626w" sizes="(max-width: 760px) 100vw, 813px" alt="Dengo" style="object-fit:cover">
+      <img decoding="async" loading="lazy" class="abs foto" src="assets/card-dengo.webp" srcset="assets/card-dengo-560.webp 560w, assets/card-dengo-820.webp 820w, assets/card-dengo.webp 1626w" sizes="(max-width: 760px) 100vw, 813px" alt="Dengo" style="object-fit:cover">
       <span class="abs nome">Dengo</span>
       <span class="abs cat">Estampas</span>
       <img decoding="async" class="abs espiral" src="assets/espiral-roxa.svg" alt="">
