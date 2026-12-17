@@ -54,7 +54,9 @@
     background: linear-gradient(180deg, rgba(198,198,198,0) 0%, var(--cinza) 81%); pointer-events: none; }
   /* foto fica parada ao rolar; o cinza (a parte "cortada") sobe por cima dela */
   /* position fixed: quem segura a foto é o próprio navegador (sem JS na rolagem), então fica liso como o scroll */
-  html:not(.celular) .hero { position: fixed; left: 0; width: var(--larg, 100vw); }
+  /* fixa desde o topo da janela (o header some ao rolar e deixava uma faixa cinza acima da foto); a foto continua no mesmo lugar */
+  html:not(.celular) .hero { position: fixed; left: 0; width: var(--larg, 100vw); top: 0; height: 691px; }
+  html:not(.celular) .hero img { top: 0; height: max(691px, calc(var(--larg, 100vw) * 659 / 1492 + 32px)); object-position: 50% 100%; }
   /* a foto fixa não pode aparecer abaixo do rodapé (no fim da rolagem): o frame recorta ela */
   html:not(.celular) .frame { clip-path: inset(0); }
   .cobre { left: -3000px; right: -3000px; top: 691px; bottom: 0; background: var(--cinza); }
