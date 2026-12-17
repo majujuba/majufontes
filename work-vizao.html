@@ -53,10 +53,11 @@
     /* chega ao cinza total em y 691, onde a foto termina (81% da altura) — sem a linha de corte da foto */
     background: linear-gradient(180deg, rgba(198,198,198,0) 0%, var(--cinza) 81%); pointer-events: none; }
   /* foto fica parada ao rolar; o cinza (a parte "cortada") sobe por cima dela */
-  .hero { will-change: transform; }
+  /* position fixed: quem segura a foto é o próprio navegador (sem JS na rolagem), então fica liso como o scroll */
+  html:not(.celular) .hero { position: fixed; left: 0; width: var(--larg, 100vw); }
   .cobre { left: -3000px; right: -3000px; top: 691px; bottom: 0; background: var(--cinza); }
   html.celular .cobre { display: none; }
-  .linha { left: 51px; top: 875px; width: 1390px; height: 2px; background: var(--roxo); }
+  .linha { left: 51px; top: 907px; width: 1390px; height: 2px; background: var(--roxo); }
   .titulo { left: 51px; top: 749px; font: 700 148px/130px var(--seasons); color: var(--roxo); white-space: nowrap; }
 
   /* ── blocos com "cantos de pixel" (quadradinhos cinza de 12px nos cantos, como os cards da work) ── */
@@ -530,14 +531,6 @@
 <!-- pausa as animações pesadas enquanto a página rola -->
 <script src="assets/desempenho.js"></script>
 <script src="assets/header-some.js"></script>
-<script>
-/* capa parada: compensa a rolagem (dividida pela escala do zoom) enquanto a foto ainda aparece */
-(function(){ const h = document.querySelector(".hero"); let pend = false;
-  function move(){ pend = false; if (document.documentElement.classList.contains("celular")) { h.style.transform = ""; return; }
-    const k = window.escalaPagina || 1, y = Math.min(scrollY / k, 1400); h.style.transform = "translateY(" + y + "px)"; }
-  addEventListener("scroll", () => { if (!pend) { pend = true; requestAnimationFrame(move); } }, { passive: true });
-  addEventListener("resize", move); move(); })();
-</script>
 <script src="assets/barra-rolagem.js"></script>
 <!-- cursor com rastro de pixels -->
 <script src="assets/cursor-trail.js"></script>
