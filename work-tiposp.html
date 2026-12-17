@@ -55,8 +55,8 @@
   html:not(.celular) .hero { position: fixed; left: 0; width: var(--larg, 100vw); top: 0; height: 708px; }
   html:not(.celular) .hero img { top: 0; height: 100%; object-fit: cover; object-position: 50% 100%; }
   html:not(.celular) .hero video { inset: 0; height: 100%; }
-  /* TipoSP: o círculo (centro a 45,5% da altura do vídeo) centralizado na área visível sob o header (centro em y 375); largura mínima 1638px para o vídeo sempre cobrir de 42 a 708 */
-  html:not(.celular) .hero video { --vw: max(var(--larg, 100vw), 1638px); inset: auto; width: var(--vw); height: auto; left: calc((var(--larg, 100vw) - var(--vw)) / 2); top: calc(375px - var(--vw) * 0.4469 * 0.455); object-fit: fill; }
+  /* TipoSP: o círculo (centro a 46,8% da altura do vídeo) centralizado na área visível sob o header (centro em y 375); largura mínima 1700px para o vídeo sempre cobrir de 42 a 708 */
+  html:not(.celular) .hero video { --vw: max(var(--larg, 100vw), 1700px); inset: auto; width: var(--vw); height: auto; left: calc((var(--larg, 100vw) - var(--vw)) / 2); top: calc(375px - var(--vw) * 0.4469 * 0.468); object-fit: fill; }
   .cobre { left: -3000px; right: -3000px; top: 708px; bottom: 0; background: var(--cinza); }
   html.celular .cobre { display: none; }
   .linha { left: 51px; top: 895px; width: 1390px; height: 2px; background: var(--roxo); }
