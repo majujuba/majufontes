@@ -54,11 +54,9 @@
   html:not(.celular) .frame { clip-path: inset(0); }
   html:not(.celular) .hero { position: fixed; left: 0; width: var(--larg, 100vw); top: 0; height: min(708px, calc(100vh / var(--escala, 1) - 5px)); }
   /* NSG: foto original inteira ("LOGO camisa2.jpg", 6000×4000 → 3000px), tamanho fixo para o logo (41% da largura da foto em altura) caber com folga
-     na área visível; foto recortada simétrica ao logo (sobras laterais iguais); centro do logo em x 50%, y 52,25% no meio da área (y 375). Em telas mais largas, as laterais mostram a própria foto desfocada */
-  html:not(.celular) .hero::before { content: ""; position: absolute; inset: -40px; background: url(assets/nsg/hero-inteira.webp) center / cover; filter: blur(24px); }
-  html:not(.celular) .hero img { width: 1428px; height: auto; object-fit: fill;
-    left: calc(var(--larg, 100vw) / 2 - 714px); top: calc(375px - 1428px * 0.7003 * 0.5225);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+     na área visível; foto recortada simétrica ao logo (sobras laterais iguais); centro do logo em x 50%, y 52,25% no meio da área (y 375). Em telas mais largas, a foto cresce até cobrir a largura */
+  html:not(.celular) .hero img { --w: max(var(--larg, 100vw), 1428px); width: var(--w); height: auto; object-fit: fill;
+    left: calc((var(--larg, 100vw) - var(--w)) / 2); top: calc(375px - var(--w) * 0.7003 * 0.5225); }
   html:not(.celular) .hero video { inset: 0; height: 100%; }
   .cobre { left: -3000px; right: -3000px; top: min(708px, calc(100vh / var(--escala, 1) - 5px)); bottom: 0; background: var(--cinza); }
   html.celular .cobre { display: none; }
