@@ -53,7 +53,10 @@
   .hero-fundo { display: none; }
   html:not(.celular) .frame { clip-path: inset(0); }
   html:not(.celular) .hero { position: fixed; left: 0; width: var(--larg, 100vw); top: 0; height: 708px; }
-  html:not(.celular) .hero img { top: 0; height: 100%; object-fit: cover; object-position: 50% 100%; }
+  /* Gorducha: cartão centralizado na área visível sob o header (centro em y 375). Na foto (2980×1332) o centro do cartão fica
+     em x 48,9% e y 50,15%; a largura mínima garante que a foto sempre cubra a capa inteira */
+  html:not(.celular) .hero img { --w: max(calc(var(--larg, 100vw) * 1.03), 1680px); width: var(--w); height: auto; object-fit: fill;
+    left: calc(var(--larg, 100vw) / 2 - var(--w) * 0.489); top: calc(375px - var(--w) * 0.44698 * 0.5015); }
   html:not(.celular) .hero video { inset: 0; height: 100%; }
   .cobre { left: -3000px; right: -3000px; top: 708px; bottom: 0; background: var(--cinza); }
   html.celular .cobre { display: none; }
