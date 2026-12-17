@@ -69,6 +69,8 @@
   /* ── blocos com "cantos de pixel" (quadradinhos de 12px da cor do fundo — aqui roxo) ── */
   .bloco { position: absolute; overflow: hidden; }
   .bloco > img, .bloco > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* as imagens foram exportadas do Figma sobre o fundo roxo antigo e trazem um fio roxo na borda: 2px a mais de cada lado, escondidos pelo bloco */
+  .bloco > img { inset: -2px; width: calc(100% + 4px); height: calc(100% + 4px); }
   .bloco::before, .bloco::after, .bloco > .c1, .bloco > .c2 {
     content: ""; position: absolute; width: 13px; height: 13px; margin: -1px; background: var(--cinza); z-index: 2; }
   .bloco::before { left: 0; top: 0; }
