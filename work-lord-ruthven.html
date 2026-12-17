@@ -39,7 +39,7 @@
 
   /* Figma: /work-lord · Desktop 1490 × 4645 — conteúdo centralizado, fundos de borda a borda.
      Posições = Figma (as da seção "works" somadas a 720, o topo dela) */
-  .frame { position: relative; width: 100%; height: 4587px; overflow: hidden; overflow: clip; background: var(--roxo); }
+  .frame { position: relative; width: 100%; height: 4587px; overflow: hidden; overflow: clip; background: var(--cinza); }
   .page { position: absolute; top: 0; left: 50%; margin-left: -745px; width: 1490px; height: 4587px; }
   .abs { position: absolute; }
 
@@ -49,13 +49,23 @@
   .hero-fundo { left: -3000px; right: -3000px; top: 440px; height: 322px;
     /* chega ao roxo total em y 708, onde a foto termina (83% da altura) — sem a linha de corte do vídeo */
     background: linear-gradient(180deg, rgba(63,49,102,0) 0%, var(--roxo) 83%); pointer-events: none; }
-  .titulo { left: 49px; top: 737px; font: 700 148px/130px var(--seasons); color: var(--cinza); white-space: nowrap; }
+  /* padrão das páginas de projeto (igual à Vizão): sem degradê; no computador a capa fica parada e o cinza (.cobre) sobe por cima dela */
+  .hero-fundo { display: none; }
+  html:not(.celular) .frame { clip-path: inset(0); }
+  html:not(.celular) .hero { position: fixed; left: 0; width: var(--larg, 100vw); top: 0; height: 708px; }
+  html:not(.celular) .hero img { top: 0; height: 100%; object-fit: cover; object-position: 50% 100%; }
+  html:not(.celular) .hero video { inset: 0; height: 100%; }
+  .cobre { left: -3000px; right: -3000px; top: 708px; bottom: 0; background: var(--cinza); }
+  html.celular .cobre { display: none; }
+  .linha { left: 51px; top: 895px; width: 1390px; height: 2px; background: var(--roxo); }
+
+  .titulo { left: 49px; top: 737px; font: 700 148px/130px var(--seasons); color: var(--roxo); white-space: nowrap; }
 
   /* ── blocos com "cantos de pixel" (quadradinhos de 12px da cor do fundo — aqui roxo) ── */
   .bloco { position: absolute; overflow: hidden; }
   .bloco > img, .bloco > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .bloco::before, .bloco::after, .bloco > .c1, .bloco > .c2 {
-    content: ""; position: absolute; width: 13px; height: 13px; margin: -1px; background: var(--roxo); z-index: 2; }
+    content: ""; position: absolute; width: 13px; height: 13px; margin: -1px; background: var(--cinza); z-index: 2; }
   .bloco::before { left: 0; top: 0; }
   .bloco::after  { right: 0; top: 0; }
   .bloco > .c1   { left: 0; bottom: 0; }
@@ -146,7 +156,7 @@
   }
 
   /* ══════════ VERSÃO CELULAR — a base comum das páginas de projeto está em assets/projeto-celular.css; aqui só o que é do Lord Ruthven ══════════ */
-  html.celular { --fundo-pagina: var(--roxo); --campo-h: 56vw; }   /* adesivos no celular: posições da referência dela (selo à esquerda, L.R. no meio mais baixo, coração à direita), em data-celular */
+  html.celular { --campo-h: 56vw; }   /* adesivos no celular: posições da referência dela (selo à esquerda, L.R. no meio mais baixo, coração à direita), em data-celular */
   /* os grupos do Figma (linha2, bloco do meio, casa-retrato, lápide-rosas) têm vazios e o fundo roxo desenhados: no celular ficam
      escondidos (.so-computador) e no lugar entram o mockup dos cartazes e os 12 posts originais que aparecem no computador, em grade (.grade-celular, de assets/lord/posts/) */
 </style>
@@ -167,8 +177,9 @@
 
   <!-- topo -->
   <div class="abs hero"><img fetchpriority="high" src="assets/lord/hero.webp" alt="Cartazes e cartas da experimentação visual Lord Ruthven"></div>
-  <div class="abs hero-fundo"></div>
+  <div class="abs hero-fundo"></div><div class="abs cobre"></div>
   <h1 class="abs titulo fade-in-element" style="--atraso:.2s">Lord Ruthven</h1>
+  <div class="abs linha fade-in-element" style="--atraso:.3s"></div>
 
   <!-- apresentação -->
   <!-- no celular este texto fica depois das imagens, fechado, e abre pelo botão "saiba mais!" -->

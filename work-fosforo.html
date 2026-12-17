@@ -57,6 +57,16 @@
     object-fit: cover; object-position: 50% 0; display: block; }
   .hero-fundo { left: -3000px; right: -3000px; top: 430px; height: 322px;
     background: linear-gradient(180deg, rgba(198,198,198,0) 0%, var(--cinza) 90%); pointer-events: none; }
+  /* padrão das páginas de projeto (igual à Vizão): sem degradê; no computador a capa fica parada e o cinza (.cobre) sobe por cima dela */
+  .hero-fundo { display: none; }
+  html:not(.celular) .frame { clip-path: inset(0); }
+  html:not(.celular) .hero { position: fixed; left: 0; width: var(--larg, 100vw); top: 0; height: 720px; }
+  html:not(.celular) .hero img { top: 0; height: 100%; object-fit: cover; object-position: 50% 100%; }
+  html:not(.celular) .hero video { inset: 0; height: 100%; }
+  .cobre { left: -3000px; right: -3000px; top: 720px; bottom: 0; background: var(--cinza); }
+  html.celular .cobre { display: none; }
+  .linha { left: 51px; top: 895px; width: 1390px; height: 2px; background: var(--roxo); }
+
   .titulo { left: 49px; top: 737px; font: 700 148px/130px var(--seasons); color: var(--roxo); white-space: nowrap; }
 
   /* ── blocos com "cantos de pixel" ── */
@@ -174,8 +184,9 @@
 
   <!-- topo -->
   <div class="abs hero"><video src="assets/fosforo/hero.mp4" poster="assets/fosforo/hero-poster.webp" muted loop playsinline autoplay preload="auto" aria-label="Animação: caixas de fósforo Paraná"></video></div>
-  <div class="abs hero-fundo"></div>
+  <div class="abs hero-fundo"></div><div class="abs cobre"></div>
   <h1 class="abs titulo fade-in-element" style="--atraso:.2s">Fósforo Paraná</h1>
+  <div class="abs linha fade-in-element" style="--atraso:.3s"></div>
 
   <!-- apresentação -->
   <!-- no celular este texto fica depois das imagens, fechado, e abre pelo botão "saiba mais!" -->
