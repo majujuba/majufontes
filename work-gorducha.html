@@ -52,13 +52,13 @@
   /* padrão das páginas de projeto (igual à Vizão): sem degradê; no computador a capa fica parada e o cinza (.cobre) sobe por cima dela */
   .hero-fundo { display: none; }
   html:not(.celular) .frame { clip-path: inset(0); }
-  html:not(.celular) .hero { position: fixed; left: 0; width: var(--larg, 100vw); top: 0; height: min(708px, calc(100vh / var(--escala, 1) - 10px)); }
+  html:not(.celular) .hero { position: fixed; left: 0; width: var(--larg, 100vw); top: 0; height: min(708px, calc(100vh / var(--escala, 1) - 5px)); }
   /* Gorducha: foto original inteira (3400×2267, hero-inteira.webp, de "cartao sorvete.jpg"), na largura da janela sem ampliar; o cartão (centro em x 48,9%, y 48,1%)
      fica no meio da área visível sob o header (centro em y 375) */
   html:not(.celular) .hero img { width: calc(var(--larg, 100vw) * 1.023); height: auto; object-fit: fill;
     left: calc(var(--larg, 100vw) * (0.5 - 1.023 * 0.489)); top: calc(375px - var(--larg, 100vw) * 1.023 * 0.6665 * 0.481); }
   html:not(.celular) .hero video { inset: 0; height: 100%; }
-  .cobre { left: -3000px; right: -3000px; top: min(708px, calc(100vh / var(--escala, 1) - 10px)); bottom: 0; background: var(--cinza); }
+  .cobre { left: -3000px; right: -3000px; top: min(708px, calc(100vh / var(--escala, 1) - 5px)); bottom: 0; background: var(--cinza); }
   html.celular .cobre { display: none; }
   .linha { left: 51px; top: 895px; width: 1390px; height: 2px; background: var(--roxo); }
 

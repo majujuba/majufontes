@@ -52,7 +52,7 @@
   /* padrão das páginas de projeto (igual à Vizão): sem degradê; no computador a capa fica parada e o cinza (.cobre) sobe por cima dela */
   .hero-fundo { display: none; }
   html:not(.celular) .frame { clip-path: inset(0); }
-  html:not(.celular) .hero { position: fixed; left: 0; width: var(--larg, 100vw); top: 0; height: min(708px, calc(100vh / var(--escala, 1) - 10px)); }
+  html:not(.celular) .hero { position: fixed; left: 0; width: var(--larg, 100vw); top: 0; height: min(708px, calc(100vh / var(--escala, 1) - 5px)); }
   html:not(.celular) .hero img { top: 0; height: 100%; object-fit: cover; object-position: 50% 100%; }
   html:not(.celular) .hero video { inset: 0; height: 100%; }
   /* TipoSP: vídeo menor (o círculo com 25px de folga em cima e embaixo da área visível 42–708, centro do círculo a 46,8% da altura do vídeo);
@@ -60,7 +60,7 @@
   html:not(.celular) .hero::before { content: ""; position: absolute; inset: -40px; background: url(assets/tiposp/hero.webp) center / cover; filter: blur(24px); }
   html:not(.celular) .hero video { inset: auto; width: 1629px; height: auto; left: calc((var(--larg, 100vw) - 1629px) / 2); top: calc(375px - 728px * 0.468); object-fit: fill;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-  .cobre { left: -3000px; right: -3000px; top: min(708px, calc(100vh / var(--escala, 1) - 10px)); bottom: 0; background: var(--cinza); }
+  .cobre { left: -3000px; right: -3000px; top: min(708px, calc(100vh / var(--escala, 1) - 5px)); bottom: 0; background: var(--cinza); }
   html.celular .cobre { display: none; }
   .linha { left: 51px; top: 895px; width: 1390px; height: 2px; background: var(--roxo); }
 
