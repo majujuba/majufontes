@@ -66,8 +66,8 @@
   .bloco > img, .bloco > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   /* as imagens foram exportadas do Figma sobre o fundo roxo antigo e trazem um fio roxo na borda: 2px a mais de cada lado, escondidos pelo bloco */
   .bloco > img { inset: -2px; width: calc(100% + 4px); height: calc(100% + 4px); }
-  /* as peças (imagem com os cantinhos já desenhados) também: 1px de cada borda recortado, aparecendo o cinza do fundo */
-  img.peca { clip-path: inset(1px); }
+  /* as peças: cantinhos de pixel recortados aqui (12px, iguais aos dos blocos) e 1px das bordas (fio roxo); os cantinhos desenhados nas imagens foram apagados */
+  img.peca { clip-path: polygon(12px 1px, calc(100% - 12px) 1px, calc(100% - 12px) 12px, calc(100% - 1px) 12px, calc(100% - 1px) calc(100% - 12px), calc(100% - 12px) calc(100% - 12px), calc(100% - 12px) calc(100% - 1px), 12px calc(100% - 1px), 12px calc(100% - 12px), 1px calc(100% - 12px), 1px 12px, 12px 12px); }
   .bloco::before, .bloco::after, .bloco > .c1, .bloco > .c2 {
     content: ""; position: absolute; width: 13px; height: 13px; margin: -1px; background: var(--cinza); z-index: 2; }
   .bloco::before { left: 0; top: 0; }
