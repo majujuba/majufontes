@@ -55,8 +55,11 @@
   html:not(.celular) .hero { position: fixed; left: 0; width: var(--larg, 100vw); top: 0; height: 708px; }
   html:not(.celular) .hero img { top: 0; height: 100%; object-fit: cover; object-position: 50% 100%; }
   html:not(.celular) .hero video { inset: 0; height: 100%; }
-  /* TipoSP: o círculo (centro a 46,8% da altura do vídeo) centralizado na área visível sob o header (centro em y 375); largura mínima 1700px para o vídeo sempre cobrir de 42 a 708 */
-  html:not(.celular) .hero video { --vw: max(var(--larg, 100vw), 1700px); inset: auto; width: var(--vw); height: auto; left: calc((var(--larg, 100vw) - var(--vw)) / 2); top: calc(375px - var(--vw) * 0.4469 * 0.468); object-fit: fill; }
+  /* TipoSP: vídeo menor (o círculo com ~40px de folga em cima e embaixo da área visível 42–708, centro do círculo a 46,8% da altura do vídeo);
+     em telas mais largas que o vídeo, as laterais mostram a própria capa desfocada por trás, e as bordas do vídeo se dissolvem nela */
+  html:not(.celular) .hero::before { content: ""; position: absolute; inset: -40px; background: url(assets/tiposp/hero.webp) center / cover; filter: blur(24px); }
+  html:not(.celular) .hero video { inset: auto; width: 1550px; height: auto; left: calc((var(--larg, 100vw) - 1550px) / 2); top: calc(375px - 693px * 0.468); object-fit: fill;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
   .cobre { left: -3000px; right: -3000px; top: 708px; bottom: 0; background: var(--cinza); }
   html.celular .cobre { display: none; }
   .linha { left: 51px; top: 895px; width: 1390px; height: 2px; background: var(--roxo); }
@@ -164,7 +167,7 @@
   .ficha.ano        { left: 1310px; width: 70px; }
 
   /* citação cinza com texto e grifo violeta */
-  .citacao.cinza { --cor: #44137D; --grifo: #CAAEEA; background: #D2C7EF; }
+  .citacao.cinza { --cor: #44137D; --grifo: #B78AEB; background: #D2C7EF; }
 
   /* quadro dos adesivos (como na Dengo: dá para pegar e arrastar para qualquer lugar da página) */
   .quadro-adesivos { background: var(--cinza); }
