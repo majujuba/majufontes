@@ -56,7 +56,8 @@
   /* position fixed: quem segura a foto é o próprio navegador (sem JS na rolagem), então fica liso como o scroll */
   /* fixa desde o topo da janela (o header some ao rolar e deixava uma faixa cinza acima da foto); a foto continua no mesmo lugar */
   html:not(.celular) .hero { position: fixed; left: 0; width: var(--larg, 100vw); top: 0; height: 691px; }
-  html:not(.celular) .hero img { top: 0; height: max(691px, calc(var(--larg, 100vw) * 659 / 1492 + 32px)); object-position: 50% 100%; }
+  /* foto inteira (1920×1232): mesmo enquadramento de antes — o topo da foto antiga fica em y 32; a antiga começava a 10,07% da largura dentro desta */
+  html:not(.celular) .hero img { top: calc(32px - var(--larg, 100vw) * 0.1007); height: auto; }
   /* a foto fixa não pode aparecer abaixo do rodapé (no fim da rolagem): o frame recorta ela */
   html:not(.celular) .frame { clip-path: inset(0); }
   .cobre { left: -3000px; right: -3000px; top: 691px; bottom: 0; background: var(--cinza); }
@@ -243,7 +244,7 @@
 <div class="frame"><main class="page">
 
   <!-- topo -->
-  <div class="abs hero"><picture><source media="(max-width: 760px), (max-device-width: 600px), (max-device-height: 600px)" srcset="assets/vizao/hero-celular.webp"><img fetchpriority="high" src="assets/vizao/hero.webp" alt="Revista Vizão aberta sobre um lençol, entre livros de Ailton Krenak"></picture></div>
+  <div class="abs hero"><picture><source media="(max-width: 760px), (max-device-width: 600px), (max-device-height: 600px)" srcset="assets/vizao/hero-celular.webp"><img fetchpriority="high" src="assets/vizao/hero-inteira.webp" alt="Revista Vizão aberta sobre um lençol, entre livros de Ailton Krenak"></picture></div>
   <div class="abs cobre"></div>
   <h1 class="abs titulo fade-in-element" style="--atraso:.2s">Vizão</h1>
   <div class="abs linha fade-in-element" style="--atraso:.3s"></div>
