@@ -182,9 +182,9 @@
 
   /* Breakpoint Desktop · 1280 × 1896 */
   /* overflow: clip (e não hidden) para os cards "sticky" funcionarem ao rolar */
-  .frame { position: relative; width: 100%; height: 3324px; overflow: hidden; overflow: clip; background: #FFFFFF; }
+  .frame { position: relative; width: 100%; height: 3450px; overflow: hidden; overflow: clip; background: #FFFFFF; }
   /* conteúdo em 1280 × 1896 (frame do Figma), centralizado; os fundos vão de borda a borda */
-  .page { position: absolute; top: 0; left: 50%; margin-left: -745px; width: 1490px; height: 3324px; overflow: visible; }
+  .page { position: absolute; top: 0; left: 50%; margin-left: -745px; width: 1490px; height: 3450px; overflow: visible; }
   .bleed { left: -3000px; right: -3000px; }
   .abs { position: absolute; }
 
@@ -222,56 +222,51 @@
   .header .estrela:hover { transform: scale(1.08); transition: transform .4s ease; }
   .header .nav:hover { color: #84A9D9; transform: scale(1.08); transition: color .4s ease, transform .4s ease; }
 
-  /* ── projetos / works ─────────────────────── */
-  .secao-work { left: 0; right: 0; top: 777px; height: 2365px; }
-  .secao-work .fundo { left: -3000px; right: -3000px; top: 35px; height: 2330px; background: var(--cinza); }
-  /* título e linha ficam ancorados à janela (51px das bordas), como a header */
-  .titulo { left: 51px; top: 793px; width: 365px; height: 172px; z-index: 1;
-    font: 700 96px/86px var(--seasons); color: var(--roxo); }
-  .titulo em { font-style: italic; }
-  .linha { left: 51px; right: 51px; top: 989px; height: 2px; z-index: 1;
-    background: linear-gradient(90deg, #3F3166 0%, #7663AA 100%); }
+  /* ── projetos (layout editorial, Figma "Editorial v2 — novo layout") ──
+     Vizão em destaque na largura toda; Gorducha e Dengo em duas colunas desencontradas (Dengo 203px mais baixa);
+     no fim, a faixa "veja mais projetos". Medidas do Figma, contadas a partir do fim do topo (y = 812). */
+  .secao-work { left: 0; right: 0; top: 812px; height: 2455px; color: var(--roxo); }
+  .secao-work .fundo { left: -3000px; right: -3000px; top: 0; height: 100%; background: var(--cinza); }
+  .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .linha { left: 72px; width: 1346px; top: 0; height: 1px; background: linear-gradient(90deg, #3F3166 0%, #7E62CC 100%); }
 
-  .card { left: 56px; width: 1388px; height: 395px; border-radius: 30px; overflow: hidden; display: block; }
-  .card::after { content: ""; position: absolute; inset: 0; border-radius: 30px;
-    box-shadow: inset 0 0 0 1.5px var(--stroke); pointer-events: none; }
-  /* borda "recortada à mão": o script no fim gera um contorno tremido para cada card */
-  .card.rustica::after { display: none; }
-  .card .borda { left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-  .card.roxo { background: var(--roxo); --stroke: var(--cinza); color: var(--cinza); }
-  .card.azul { background: var(--azul); --stroke: var(--roxo); color: var(--roxo); }
-  .card .foto { right: 0; top: 0; width: 813px; height: 395px; object-fit: fill;
-    border-radius: 0 30px 30px 0; }
-  .card .nome { left: 45px; top: 46px; font: 700 68px/48px var(--cambria); letter-spacing: -0.01em; white-space: nowrap; }
-  .card .cat  { left: 48px; top: 150px; font: 400 36px/30px var(--pixel); white-space: nowrap; }
-  .card .espiral { left: 45px; top: 341px; width: 26px; height: 21px; }
-  .card .espiral.maior { top: 338px; width: 30px; height: 24px; }
+  .projeto { display: block; }
+  .projeto.vizao    { left: 72px;  top: 43px;   width: 1346px; }
+  .projeto.gorducha { left: 72px;  top: 909px;  width: 649px; }
+  .projeto.dengo    { left: 769px; top: 1112px; width: 649px; }
+  .projeto.mais     { left: 72px;  top: 2169px; width: 1346px; }
 
-  /* ── pilha de cards ao rolar ──────────────────
-     Cada card fica preso no topo da janela (--topo-pilha), um degrau (--degrau) abaixo do anterior.
-     Entre um card e outro há --folga de rolagem; os de trás diminuem um pouco (script no fim). */
-  .pilha { left: 56px; top: 241px; width: 1388px; --topo-pilha: 80px; --degrau: 46px; --folga: 25px; }
-  .pilha .card { position: sticky; left: auto; top: calc(var(--topo-pilha) + var(--i) * var(--degrau));
-    margin-bottom: var(--folga); transform-origin: 50% 0; will-change: transform; }
+  /* fotos e faixa com os cantinhos recortados (12px), como nas páginas de projeto */
+  .moldura { position: relative; }
+  .recorte { position: relative; overflow: hidden; background: var(--azul);
+    clip-path: polygon(12px 0, calc(100% - 12px) 0, calc(100% - 12px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 12px), 0 calc(100% - 12px), 0 12px, 12px 12px); }
+  .recorte > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .vizao .recorte { height: 673px; }
+  .gorducha .recorte, .dengo .recorte { height: 811px; }
+  .mais .recorte { height: 194px; }
 
-  /* ── tilt 3D ao passar o mouse (componente: .tilt-3d-container > .tilt-3d) ──
-     A escala da pilha encolhe a partir do topo (origem 50% 0); a inclinação gira em torno do
-     centro do card: o translateY(meia altura) e o translateY(-meia altura) se anulam, então o
-     card não sobe nem desce — só inclina. */
+  .info { display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px; }
+  .projeto .nome { font: 700 48px/56px var(--cambria); }
+  .projeto .cat  { font: 400 18px/22px var(--pixel); white-space: nowrap; }
+  .projeto .texto { font: 400 20px/23px var(--cambria); margin-top: 16px; }
+  .gorducha .texto { width: 460px; }
+  .dengo .texto { width: 323px; }
+  .vizao .info { position: relative; height: 75px; margin-top: 24px; display: block; }
+  .vizao .nome { font-size: 64px; line-height: 75px; }
+  .vizao .texto { position: absolute; left: 697px; top: 0; width: 360px; margin: 0; }
+  .vizao .cat { position: absolute; right: 0; top: 0; }
+
+  .mais .chamada { position: absolute; z-index: 1; left: 48px; top: 44px; font: 700 74px/95px var(--seasons); white-space: nowrap; }
+  /* flor azul animada (assets/desenho-azul-flor.html), com os pixels no lugar do Figma */
+  .mais iframe.abs { left: 726px; top: -167px; width: 1251px; height: 623px; }
+
+  /* ── tilt 3D ao passar o mouse (componente: .tilt-3d-container > .tilt-3d) ── */
   .tilt-3d-container { perspective: 1000px; }
-  .tilt-3d { --escala: 1; --rx: 0deg; --ry: 0deg; --meia: 197.5px;
-    transform: scale(var(--escala)) translateY(var(--meia)) rotateX(var(--rx)) rotateY(var(--ry)) translateY(calc(-1 * var(--meia))); }
-  .pilha .fim-pilha { height: 0; }   /* sem pausa: a pilha completa já começa a subir (aumente para segurá-la parada) */
-  .card.mais .chamada { left: 48px; top: 71px; font: 700 64px/60px var(--seasons); letter-spacing: -0.01em; white-space: nowrap; }
-  /* pode quebrar em duas linhas, sem passar por cima do desenho azul (que começa em x = 706) */
-  .card.mais .sub { left: 48px; top: 198px; width: 600px; font: 400 32px/34px var(--pixel); white-space: normal; }
-  .card.mais .desenho-caixa { left: 706px; right: auto; top: 95px; width: 680px; height: 298px; border-radius: 29px; overflow: hidden; }
-  /* flor azul animada (assets/desenho-azul-flor.html), no mesmo recorte da imagem antiga do card:
-     viewBox 920 × 485 em escala 1,155, deslocado (−8, −22) */
-  .card.mais .desenho-caixa iframe { left: -8px; top: -22px; width: 1063px; height: 560px; }
+  .vizao .tilt-3d-container, .mais .tilt-3d-container { perspective: 2600px; }   /* peças largas: mais distância, para a inclinação não exagerar */
+  .tilt-3d { --rx: 0deg; --ry: 0deg; transform: rotateX(var(--rx)) rotateY(var(--ry)); }
 
   /* ── rodapé ───────────────────────────────── */
-  .rodape { left: 0; right: 0; top: 3141px; height: 183px; z-index: 2; }
+  .rodape { left: 0; right: 0; top: 3267px; height: 183px; z-index: 2; }
   .rodape::before { content: ""; position: absolute; top: 0; bottom: 0; left: -3000px; right: -3000px; background: var(--roxo); z-index: -1; }
   .rodape .contato { left: 60px; top: 46px; width: 365px; color: var(--branco); }
   .rodape .contato small { display: block; font: 400 20px/23px var(--cambria); }
@@ -335,35 +330,25 @@
   html.celular .logo { left: 4.3vw; top: calc(var(--hero) * .451); width: 87.2vw; height: auto; aspect-ratio: 909 / 353; }
   html.celular .fade { left: 0; right: 0; top: calc(var(--hero) - 170px); height: 170px; }
 
-  /* "projetos works" e a linha: logo abaixo do topo, na largura da tela */
-  html.celular .titulo { left: var(--lado); top: calc(var(--hero) + 30px); width: auto; height: auto; font-size: 56px; line-height: 50px; z-index: 3; }
-  html.celular .linha { left: var(--lado); right: var(--lado); top: calc(var(--hero) + 30px + 100px + 22px); z-index: 3; }
 
-  /* cards: continuam empilhando ao rolar (foto em cima, nome e área embaixo) */
-  html.celular .secao-work { position: relative; left: auto; right: auto; top: auto; height: auto; order: 1; padding: 160px 0 56px; }
-  /* faixa cinza invisível presa logo abaixo da header (16px): quando a pilha termina e os cards sobem com a página,
-     eles somem atrás dela — param a 16px da header, sem encostar nela */
-  html.celular .secao-work::before { content: ""; position: sticky; top: 56px; display: block; height: 16px; background: var(--cinza); z-index: 5; }
+  /* projetos: uma coluna, na mesma ordem do computador */
+  html.celular .secao-work { position: relative; left: auto; right: auto; top: auto; height: auto; order: 1;
+    padding: 28px var(--lado) 56px; display: flex; flex-direction: column; gap: 48px; }
   html.celular .secao-work .fundo { left: 0; right: 0; top: 0; bottom: 0; height: auto; }
-  html.celular .pilha { position: relative; left: auto; top: auto; width: auto; margin: 0 var(--lado);
-    --topo-pilha: 72px; --degrau: 0px;   /* todos param na mesma altura: as bordas dos de trás não aparecem */ --folga: 22px; }
-  html.celular .card { width: 100%; height: 352px; border-radius: 24px; }
-  html.celular .card .foto { left: 0; right: 0; top: 0; width: 100%; height: 214px; object-fit: cover; border-radius: 0; }
-  html.celular .card .nome { left: 28px; top: 238px; font-size: 40px !important; line-height: 38px; }
-  html.celular .card .cat  { left: 29px; top: 290px; font-size: 20px; line-height: 22px; }
-  html.celular .card .espiral, html.celular .card .espiral.maior { left: auto; right: 28px; top: 290.5px; }   /* centro alinhado com o subtítulo (290 + 22/2) */
-  html.celular .card .espiral.maior { top: 289px; }
-  html.celular .card.mais .chamada { left: 28px; top: 30px; width: calc(100% - 56px); font-size: 36px; line-height: 36px; white-space: normal; }
+  html.celular .linha { left: var(--lado); right: var(--lado); width: auto; top: 0; }
+  html.celular .projeto { position: relative; left: auto; top: auto; width: 100%; }
+  html.celular .projeto .recorte { height: auto; aspect-ratio: 649 / 811; }
+  html.celular .vizao .recorte { aspect-ratio: 4 / 3; }
+  html.celular .projeto .info { display: flex; height: auto; margin-top: 14px; }
+  html.celular .projeto .nome { font-size: 40px; line-height: 46px; }
+  html.celular .projeto .texto { position: static; width: auto; max-width: 330px; margin-top: 8px; font-size: 18px; line-height: 22px; }
+  html.celular .vizao .info { flex-wrap: wrap; }
+  html.celular .vizao .cat { position: static; }
+  html.celular .vizao .texto { order: 3; flex: 0 0 100%; }
+  html.celular .mais .recorte { height: 240px; aspect-ratio: auto; }
+  html.celular .mais .chamada { left: 24px; top: 26px; font-size: 44px; line-height: 46px; }
   html.celular .quebra-celular { display: block; }   /* "projetos →" na segunda linha */
-  html.celular .card.mais .sub { left: 28px; top: 126px; width: calc(100% - 56px); font-size: 18px; line-height: 22px; }
-  html.celular .card.mais .espiral { left: 28px; right: auto; top: 312px; }
-  /* a caixa da flor ocupa o card inteiro (antes começava em y 186 e cortava a linha reta em cima);
-     a flor continua no mesmo lugar e só a borda do próprio card recorta */
-  html.celular .card.mais .desenho-caixa { left: 0; right: 0; top: 0; bottom: 0; width: auto; height: auto; border-radius: 0; z-index: 0; }
-  html.celular .card.mais .desenho-caixa iframe { left: -36%; top: 162.8px; width: 175%; height: auto; aspect-ratio: 920 / 485; }
-  html.celular .card.mais .chamada, html.celular .card.mais .sub, html.celular .card.mais .espiral { z-index: 1; }
-  /* o último card ("veja mais") para no topo da pilha, logo abaixo da faixa sob a header (como na referência dela) */
-  html.celular .pilha .card.mais { top: var(--topo-pilha); }
+  html.celular .mais iframe.abs { left: 20px; top: 52px; width: 680px; height: 338px; }
 
   html.celular .rodape { order: 2; }
   /* ── computador: o topo sempre ocupa a janela inteira ──
@@ -372,9 +357,9 @@
      desce junto com o fim do topo, e tudo o que vem depois (projetos, cards, rodapé) desce a sobra inteira. */
   html:not(.celular) .hero-bg { height: calc(812px + var(--sobra, 0px)); }
   html:not(.celular) .fade, html:not(.celular) .desenho-roxo, html:not(.celular) .secao-work,
-  html:not(.celular) .titulo, html:not(.celular) .linha, html:not(.celular) .rodape { margin-top: var(--sobra, 0px); }
+  html:not(.celular) .rodape { margin-top: var(--sobra, 0px); }
   html:not(.celular) .logo { margin-top: calc(var(--sobra, 0px) / 2); }
-  html:not(.celular) .frame, html:not(.celular) .page { height: calc(3324px + var(--sobra, 0px)); }
+  html:not(.celular) .frame, html:not(.celular) .page { height: calc(3450px + var(--sobra, 0px)); }
 </style>
 <script>
 (() => {
@@ -480,47 +465,45 @@
 
   <section class="abs secao-work">
     <div class="abs fundo"></div>
+    <div class="abs linha fade-in-element"></div>
+    <h2 class="so-leitor">projetos</h2>
 
-    <div class="abs pilha fade-in-element tilt-3d-container">
-    <a class="card tilt-3d roxo" style="--i:0" href="work-tiposp.html">
-      <img decoding="async" loading="lazy" class="abs foto" src="assets/card-tiposp.webp" srcset="assets/card-tiposp-560.webp 560w, assets/card-tiposp-820.webp 820w, assets/card-tiposp.webp 1626w" sizes="(max-width: 760px) 100vw, 813px" alt="TipoSP">
-      <span class="abs nome">TipoSP</span>
-      <span class="abs cat">Web Design</span>
-      <img decoding="async" class="abs espiral maior" src="assets/espiral-tiposp.svg" alt="">
+    <a class="abs projeto vizao" href="work-vizao.html">
+      <div class="moldura tilt-3d-container fade-in-element"><div class="recorte tilt-3d">
+        <img decoding="async" loading="lazy" src="assets/home/vizao.webp" srcset="assets/home/vizao-820.webp 820w, assets/home/vizao-1400.webp 1400w, assets/home/vizao.webp 2692w" sizes="(max-width: 760px) 150vw, 91vw" alt="Pessoa segurando a revista Vizão na frente do rosto, em um parque">
+      </div></div>
+      <div class="info fade-in-element" style="--atraso:.15s">
+        <h3 class="nome">Vizão</h3>
+        <p class="texto">Revista sobre ansiedade climática e saberes ancestrais: “Povos Originários estão revolucionando a ciência”.</p>
+        <span class="cat">Editorial</span>
+      </div>
     </a>
-    <a class="card tilt-3d azul" style="--i:1" href="work-gorducha.html">
-      <img decoding="async" loading="lazy" class="abs foto" src="assets/card-gorducha.webp" srcset="assets/card-gorducha-560.webp 560w, assets/card-gorducha-820.webp 820w, assets/card-gorducha.webp 1626w" sizes="(max-width: 760px) 100vw, 813px" alt="Gorducha">
-      <span class="abs nome" style="font-size:64px">Gorducha</span>
-      <span class="abs cat">Tipografia</span>
-      <img decoding="async" class="abs espiral" src="assets/espiral-roxa.svg" alt="">
+
+    <a class="abs projeto gorducha" href="work-gorducha.html">
+      <div class="moldura tilt-3d-container fade-in-element"><div class="recorte tilt-3d">
+        <img decoding="async" loading="lazy" src="assets/home/gorducha.webp" srcset="assets/home/gorducha-820.webp 820w, assets/home/gorducha.webp 1298w" sizes="(max-width: 760px) 92vw, 44vw" alt="Cartão com o nome Gorducha sobre sorvete rosa">
+      </div></div>
+      <div class="info fade-in-element" style="--atraso:.15s"><h3 class="nome">Gorducha</h3><span class="cat">Tipografia</span></div>
+      <p class="texto fade-in-element" style="--atraso:.25s">Sistema tipográfico display de formas orgânicas, que revive o visual brincalhão dos anos 70.</p>
     </a>
-    <a class="card tilt-3d roxo" style="--i:2" href="work-vizao.html">
-      <img decoding="async" loading="lazy" class="abs foto" src="assets/card-vizao.webp" srcset="assets/card-vizao-560.webp 560w, assets/card-vizao-820.webp 820w, assets/card-vizao.webp 1626w" sizes="(max-width: 760px) 100vw, 813px" alt="Vizão">
-      <span class="abs nome">Vizão</span>
-      <span class="abs cat">Editorial</span>
-      <img decoding="async" class="abs espiral" src="assets/espiral-clara.svg" alt="">
+
+    <a class="abs projeto dengo" href="work-dengo.html">
+      <div class="moldura tilt-3d-container fade-in-element"><div class="recorte tilt-3d">
+        <img decoding="async" loading="lazy" src="assets/home/dengo.webp" srcset="assets/home/dengo-820.webp 820w, assets/home/dengo.webp 1298w" sizes="(max-width: 760px) 92vw, 44vw" alt="Embalagens de chocolate Dengo com estampas coloridas">
+      </div></div>
+      <div class="info fade-in-element" style="--atraso:.15s"><h3 class="nome">Dengo</h3><span class="cat">Estampas</span></div>
+      <p class="texto fade-in-element" style="--atraso:.25s">A diversidade cultural brasileira transformada em identidade gráfica.</p>
     </a>
-    <a class="card tilt-3d azul" style="--i:3" href="work-dengo.html">
-      <img decoding="async" loading="lazy" class="abs foto" src="assets/card-dengo.webp" srcset="assets/card-dengo-560.webp 560w, assets/card-dengo-820.webp 820w, assets/card-dengo.webp 1626w" sizes="(max-width: 760px) 100vw, 813px" alt="Dengo" style="object-fit:cover">
-      <span class="abs nome">Dengo</span>
-      <span class="abs cat">Estampas</span>
-      <img decoding="async" class="abs espiral" src="assets/espiral-roxa.svg" alt="">
+
+    <a class="abs projeto mais" href="work.html">
+      <div class="moldura tilt-3d-container fade-in-element"><div class="recorte tilt-3d">
+        <span class="chamada">veja mais <span class="quebra-celular"></span>projetos →</span>
+        <iframe class="abs" loading="lazy" src="assets/desenho-azul-flor.html" title="flor e pixels — azul" scrolling="no" tabindex="-1" aria-hidden="true"></iframe>
+      </div></div>
     </a>
-    <a class="card tilt-3d roxo mais" style="--i:4" href="work.html">
-      <span class="abs chamada">veja mais <span class="quebra-celular"></span>projetos →</span>
-      <span class="abs sub">mais de 10 ideias que<br>saíram do papel!</span>
-      <img decoding="async" class="abs espiral" src="assets/espiral-clara.svg" alt="">
-      <div class="abs desenho-caixa"><iframe class="abs" loading="lazy" src="assets/desenho-azul-flor.html" title="flor e pixels — azul" scrolling="no" tabindex="-1" aria-hidden="true"></iframe></div>
-    </a>
-    <div class="fim-pilha"></div>
-    </div>
   </section>
 
 </main>
-
-<!-- título e linha: ancorados à janela (51px das bordas) -->
-<div class="abs linha fade-in-element" style="--atraso:.15s"></div>
-<h2 class="abs titulo fade-in-element">projetos<br><em>works</em></h2>
 
 <!-- header: ancorado à janela (51px das bordas esquerda e direita) -->
 <header class="abs header">
@@ -540,154 +523,6 @@
 })();
 </script>
 <script>
-/* borda "recortada à mão" dos cards: contorno arredondado com um tremido irregular,
-   usado para recortar o card e também desenhado como traço na cor de contorno */
-(() => {
-  const RAIO = 30;          // arredondamento dos cantos
-  const TREMIDO = 0.9;      // tamanho das ondulações do contorno (px)
-  const FINO = 0.35;        // tremido fino (px)
-  const ESPESSURA = 4.2;    // grossura do traço (encostado na beirada, por dentro)
-  const ONDA_TRACO = 0.5;   // ondulação suave do traço (0 = liso)
-  const ASPEREZA = 2.6;     // textura granulada nas bordas do traço, como a linha das flores (0 = liso)
-  const MARGEM = 5;         // folga para o tremido não passar da caixa do card
-
-  function sorteio(semente) { return () => (semente = (semente * 16807) % 2147483647) / 2147483647; }
-
-  function contorno(W, H, semente) {
-    const rnd = sorteio(semente), m = MARGEM, R = RAIO;
-    const retoH = W - 2*m - 2*R, retoV = H - 2*m - 2*R, arco = Math.PI * R / 2;
-    const P = 2*retoH + 2*retoV + 4*arco;
-    // ponto e normal (para fora) ao longo do perímetro, começando no topo
-    function ponto(s) {
-      const trechos = [
-        [retoH, t => [m+R + t*retoH, m, 0, -1]],
-        [arco,  t => { const a = -Math.PI/2 + t*Math.PI/2; return [W-m-R + R*Math.cos(a), m+R + R*Math.sin(a), Math.cos(a), Math.sin(a)]; }],
-        [retoV, t => [W-m, m+R + t*retoV, 1, 0]],
-        [arco,  t => { const a = t*Math.PI/2; return [W-m-R + R*Math.cos(a), H-m-R + R*Math.sin(a), Math.cos(a), Math.sin(a)]; }],
-        [retoH, t => [W-m-R - t*retoH, H-m, 0, 1]],
-        [arco,  t => { const a = Math.PI/2 + t*Math.PI/2; return [m+R + R*Math.cos(a), H-m-R + R*Math.sin(a), Math.cos(a), Math.sin(a)]; }],
-        [retoV, t => [m, H-m-R - t*retoV, -1, 0]],
-        [arco,  t => { const a = Math.PI + t*Math.PI/2; return [m+R + R*Math.cos(a), m+R + R*Math.sin(a), Math.cos(a), Math.sin(a)]; }],
-      ];
-      for (const [len, f] of trechos) { if (s <= len) return f(s/len); s -= len; }
-      return trechos[0][1](0);
-    }
-    const PASSO = 5, n = Math.ceil(P / PASSO), GROSSO = 7;   // ondulação maior a cada 7 pontos
-    const nos = Array.from({length: Math.ceil(n/GROSSO)}, () => (rnd()*2 - 1) * TREMIDO);
-    const desvios = [], pts = [];
-    for (let i = 0; i < n; i++) {
-      const j = Math.floor(i / GROSSO), f = (i % GROSSO) / GROSSO, k = (1 - Math.cos(f*Math.PI)) / 2;
-      desvios.push(nos[j % nos.length]*(1-k) + nos[(j+1) % nos.length]*k + (rnd()*2 - 1) * FINO);
-      pts.push(ponto(i * P / n));
-    }
-    // recuo > 0 puxa o contorno para dentro (usado pelo traço, para ele aparecer inteiro)
-    return recuo => {
-      let d = '';
-      pts.forEach(([x, y, nx, ny], i) => {
-        const o = desvios[i] - recuo;
-        d += (i ? 'L' : 'M') + (x + nx*o).toFixed(1) + ' ' + (y + ny*o).toFixed(1);
-      });
-      return d + 'Z';
-    };
-  }
-
-  /* no computador os cards têm sempre 1388 × 395: o recorte e a borda já estão prontos em assets/cards/
-     (gerados por este mesmo código, em 3x). Gerar na hora travava a home ~2 s; fora desse tamanho
-     (celular, janela estreita) continua gerando como antes */
-  const PRONTO = { W: 1388, H: 395 };
-
-  document.querySelectorAll('.pilha .card').forEach((card, i) => {
-    const W = card.offsetWidth, H = card.offsetHeight;
-    // abrindo direto do arquivo (file://) o navegador bloqueia máscara vinda de arquivo e o card sumiria: aí gera na hora
-    if (location.protocol !== 'file:' && W === PRONTO.W && H === PRONTO.H && !document.documentElement.classList.contains('celular')) {
-      card.classList.add('rustica');
-      const u = 'url("assets/cards/molde-' + i + '.webp")';
-      card.style.webkitMaskImage = u; card.style.maskImage = u;
-      card.style.webkitMaskSize = '100% 100%'; card.style.maskSize = '100% 100%';
-      card.style.webkitMaskRepeat = 'no-repeat'; card.style.maskRepeat = 'no-repeat';
-      const img = new Image(); img.className = 'abs borda'; img.alt = ''; img.setAttribute('aria-hidden', 'true');
-      img.decoding = 'async'; img.src = 'assets/cards/borda-' + i + '.webp';
-      card.appendChild(img);
-      return;
-    }
-    const forma = contorno(W, H, 97 + i * 7919);
-    const dTraco = forma(ESPESSURA/2);                    // traço encostado na beirada, por dentro
-    /* textura de traço desenhado à mão: o mesmo tipo de distorção usado na linha das flores */
-    const id = 'traco-card-' + i;
-    const filtro =
-      '<filter id="' + id + '" filterUnits="userSpaceOnUse" x="-20" y="-20" width="' + (W + 40) + '" height="' + (H + 40) + '">' +
-        // ondulação suave e lenta ao longo do traço + aspereza fina nas bordas
-        '<feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="1" seed="' + (3 + i) + '" result="lenta"/>' +
-        '<feDisplacementMap in="SourceGraphic" in2="lenta" scale="' + (ONDA_TRACO*2) + '" xChannelSelector="R" yChannelSelector="G" result="ondulado"/>' +
-        '<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="' + (11 + i) + '" result="fina"/>' +
-        '<feDisplacementMap in="ondulado" in2="fina" scale="' + ASPEREZA + '" xChannelSelector="R" yChannelSelector="G"/>' +
-      '</filter>';
-    const atributos = 'stroke-width="' + ESPESSURA + '" stroke-linejoin="round" filter="url(#' + id + ')"';
-
-    /* recorte do card = borda externa do próprio traço (mesma forma e mesma textura),
-       assim nada do fundo do card sobra do lado de fora da borda */
-    const molde = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' +
-      '<defs>' + filtro + '</defs><path d="' + dTraco + '" fill="#fff" stroke="#fff" ' + atributos + '/></svg>';
-    card.style.webkitMaskSize = '100% 100%'; card.style.maskSize = '100% 100%';
-    card.style.webkitMaskRepeat = 'no-repeat'; card.style.maskRepeat = 'no-repeat';
-    // desempenho: o recorte e a borda entram já como imagem pronta (abaixo); o filtro "ao vivo" fica só de reserva,
-    // se a imagem não puder ser gerada — antes ele ficava aplicado no meio-tempo e o navegador refazia a textura
-    // a cada quadro da tela de carregamento (os cards ainda estão fora da tela nesse momento)
-    const aoVivo = () => {
-      const url = 'url("data:image/svg+xml,' + encodeURIComponent(molde) + '")';
-      card.style.webkitMaskImage = url; card.style.maskImage = url;
-      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      svg.setAttribute('class', 'abs borda');
-      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      svg.setAttribute('aria-hidden', 'true');
-      svg.innerHTML = '<defs>' + filtro + '</defs>' +
-        '<path d="' + dTraco + '" fill="none" style="stroke:var(--stroke)" ' + atributos + '/>';
-      card.appendChild(svg);
-    };
-
-    /* desempenho: os cards encolhem a cada quadro da rolagem (pilha), e com o filtro "ao vivo"
-       o navegador refazia a textura do recorte e da borda o tempo todo. Aqui os dois viram uma
-       imagem pronta (desenhada uma vez, em alta resolução) — o visual é o mesmo. */
-    const cor = getComputedStyle(card).getPropertyValue('--stroke').trim() || '#D8D8D8';
-    const bordaTexto = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' +
-      '<defs>' + filtro + '</defs><path d="' + dTraco + '" fill="none" stroke="' + cor + '" ' + atributos + '/></svg>';
-    // desempenho: cada desenho trava a página ~50 ms; os cards ficam abaixo do topo, então eles são gerados depois da
-    // tela de carregamento, um por vez, nos intervalos livres (até lá o card tem a borda lisa do CSS)
-    fila(() => Promise.all([rasteriza(molde, W, H), rasteriza(bordaTexto, W, H)]).then(([png, pngBorda]) => {
-      card.classList.add('rustica');
-      if (!png || !pngBorda) { aoVivo(); return; }
-      const u = 'url("' + png + '")'; card.style.webkitMaskImage = u; card.style.maskImage = u;
-      const img = new Image(); img.className = 'abs borda'; img.alt = ''; img.setAttribute('aria-hidden', 'true');
-      img.src = pngBorda; card.appendChild(img);
-    }));
-  });
-
-  function fila(tarefa) {
-    const ocioso = window.requestIdleCallback ? fn => requestIdleCallback(fn, { timeout: 1200 }) : fn => setTimeout(fn, 60);
-    fila.p = (fila.p || new Promise(r => quandoCarregar(r))).then(() => new Promise(r => ocioso(r))).then(tarefa);
-  }
-
-  function rasteriza(svgTexto, W, H) {
-    const ESC = Math.min(3, (devicePixelRatio || 1) * 1.5);   // folga para o zoom do navegador e a inclinação 3D
-    return new Promise(res => {
-      const img = new Image();
-      img.onload = () => {
-        try {
-          const c = document.createElement('canvas');
-          c.width = Math.round(W * ESC); c.height = Math.round(H * ESC);
-          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-          // toBlob codifica a imagem fora da linha principal (toDataURL travava a página ~0,2 s por card)
-          if (c.toBlob) c.toBlob(b => res(b ? URL.createObjectURL(b) : null), 'image/png');
-          else res(c.toDataURL('image/png'));
-        } catch (e) { res(null); }                             // se não der, fica o filtro ao vivo
-      };
-      img.onerror = () => res(null);
-      img.src = 'data:image/svg+xml,' + encodeURIComponent(svgTexto);
-    });
-  }
-})();
-</script>
-<script>
 /* tilt 3D: o ponto do card sob o cursor se inclina em direção a quem vê (até ANGULO graus) */
 (() => {
   const ANGULO = 6;   // inclinação máxima nas bordas (graus)
@@ -696,11 +531,10 @@
     const pai = card.closest('.tilt-3d-container') || card.parentElement;
     let soltando;
     // caixa do card SEM a inclinação (a caixa inclinada desloca o centro):
-    // posição no layout (já com o "sticky") + a escala da pilha, que encolhe a partir do topo
+    // posição no layout (px da página)
     function caixa() {
       const rp = retangulo(pai), k = window.escalaPagina || 1;   // rp em px da janela; o resto em px da página (× k)
-      const s = parseFloat(card.style.getPropertyValue('--escala')) || 1;
-      const w = card.offsetWidth * s, h = card.offsetHeight * s;
+      const w = card.offsetWidth, h = card.offsetHeight;
       const cx = card.offsetLeft + card.offsetWidth / 2, cy = card.offsetTop + h / 2;   // em relação ao contêiner
       return { rp, cx, cy, w, h, k };
     }
@@ -725,85 +559,9 @@
       card.style.transition = 'transform 0.4s ease';
       card.style.setProperty('--rx', '0deg');
       card.style.setProperty('--ry', '0deg');
-      soltando = setTimeout(() => { card.style.transition = ''; }, 400);   // a escala da pilha volta a seguir a rolagem sem atraso
+      soltando = setTimeout(() => { card.style.transition = ''; }, 400);
     });
   });
-})();
-</script>
-<script>
-/* celular: a página termina com o card "veja mais" parado logo abaixo da header e o rodapé embaixo dele
-   (referência dela). O espaço depois da pilha é calculado pela altura da tela e do rodapé. */
-(() => {
-  const sec = document.querySelector('.secao-work'), rod = document.querySelector('.rodape');
-  const ultimo = document.querySelector('.pilha .card.mais');
-  if (!sec || !rod || !ultimo) return;
-  const fim = document.querySelector('.pilha .fim-pilha');
-  // o card "veja mais" fica preso até o fim da página: a pilha ganha, no fim, um espaço da altura do rodapé,
-  // e o rodapé sobe por cima desse espaço (margem negativa) — assim, na última rolagem, o card está logo abaixo
-  // da header e o rodapé ocupa o resto da tela
-  function ajusta() {
-    const cel = document.documentElement.classList.contains('celular');
-    sec.style.paddingBottom = cel ? '0px' : '';
-    // o espaço também precisa ser alto o bastante para o card chegar até onde para, em telas mais compridas
-    const topo = parseFloat(getComputedStyle(ultimo).top) || 72;
-    if (fim) fim.style.height = cel ? Math.max(rod.offsetHeight + 40, innerHeight - topo - ultimo.offsetHeight) + 'px' : '';
-    rod.style.marginTop = cel ? (-rod.offsetHeight) + 'px' : '';
-  }
-  ajusta();
-  addEventListener('resize', ajusta);
-  addEventListener('celular-mudou', ajusta);
-  if (document.fonts) document.fonts.ready.then(ajusta);
-})();
-</script>
-<script>
-/* pilha de cards: enquanto os próximos cards sobem, os de trás diminuem um pouco */
-(() => {
-  const ENCOLHE = 0.025;   // quanto cada nível da pilha diminui (0.025 = 2,5%)
-  const cards = [...document.querySelectorAll('.pilha .card')];
-  const n = cards.length;
-  if (n < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const pilha = cards[0].parentElement;
-  /* rolagem suave: a escala de cada card não segue a rolagem ao pixel — ela vai chegando ao valor certo com um leve
-     atraso (a cada quadro anda SUAVIDADE do que falta), então os cards de trás encolhem e voltam de um jeito macio.
-     As medidas da pilha são lidas só ao abrir e ao mudar o tamanho (não a cada quadro de rolagem). */
-  const SUAVIDADE = 0.12;
-  let medidas = null, quadro = 0;
-  const atual = cards.map(() => 1);
-  function mede() {
-    const cs = getComputedStyle(pilha);
-    const topo = parseFloat(cs.getPropertyValue('--topo-pilha'));
-    const degrau = parseFloat(cs.getPropertyValue('--degrau'));
-    const k = window.escalaPagina || 1;   // medidas da página × k = px da janela (assets/celular.js)
-    const passo = (cards[0].offsetHeight + parseFloat(cs.getPropertyValue("--folga"))) * k;
-    const base = retangulo(pilha).top + scrollY;
-    const prende = i => base + i * passo - (topo + i * degrau) * k;   // rolagem em que o card i prende
-    medidas = { prende: cards.map((c, i) => prende(i)), fim: prende(n - 1) };
-  }
-  const alvo = i => {
-    const p = medidas.prende[i];
-    const a = Math.max(0, Math.min(1, (scrollY - p) / (medidas.fim - p || 1)));
-    return 1 - ENCOLHE * (n - 1 - i) * a;
-  };
-  function anima() {
-    quadro = 0;
-    let falta = false;
-    cards.forEach((c, i) => {
-      const t = alvo(i), d = t - atual[i];
-      atual[i] = Math.abs(d) < 0.0002 ? t : atual[i] + d * SUAVIDADE;
-      if (atual[i] !== t) falta = true;
-      const v = atual[i].toFixed(4);                    // combinada com o tilt 3D no CSS
-      if (c.dataset.escala !== v) { c.dataset.escala = v; c.style.setProperty('--escala', v); }   // só regrava se mudou
-    });
-    if (falta) quadro = requestAnimationFrame(anima);
-  }
-  const pede = () => { if (!quadro) quadro = requestAnimationFrame(anima); };
-  function remede() { mede(); cards.forEach((c, i) => { atual[i] = alvo(i); }); cancelAnimationFrame(quadro); quadro = 0; anima(); }
-  addEventListener('scroll', pede, { passive: true });
-  addEventListener('resize', remede);
-  addEventListener('celular-mudou', remede);
-  addEventListener('load', remede);
-  if (document.fonts) document.fonts.ready.then(remede);
-  remede();
 })();
 </script>
 <!-- cursor com rastro de pixels -->
