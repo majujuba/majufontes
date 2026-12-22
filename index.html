@@ -243,7 +243,8 @@
   .recorte > img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .vizao .recorte { height: 673px; }
   .gorducha .recorte, .dengo .recorte { height: 811px; }
-  .mais .recorte { height: 194px; }
+  .mais .recorte { height: 194px; transition: transform .9s ease; }
+  @media (hover: hover) { .mais:hover .recorte { transform: scale(1.04); transition: transform .4s ease; } }   /* cresce como o botão "próximo" das páginas de projeto */
 
   .info { display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px; }
   .projeto .nome { font: 700 48px/56px var(--cambria); }
