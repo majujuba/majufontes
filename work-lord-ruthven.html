@@ -122,17 +122,17 @@
   .anterior { left: 60px; top: 24px; }   /* botões menores e mais delicados, a pedido dela (antes 52px de altura e letra 32) */
   .proximo  { right: 60px; top: 24px; }
 
-  /* ── header (como a work: azul-claro com links roxos) ── */
-  .header { position: fixed; left: 0; right: 0; top: 0; height: 42px; z-index: 9999; background: var(--azul-header); }
+  /* ── header (como a home: roxa com links em cinza-claro) ── */
+  .header { position: fixed; left: 0; right: 0; top: 0; height: 42px; z-index: 9999; background: var(--roxo); }
   .header .estrela { left: 51px; top: 5px; width: 32px; height: 32px; }
-  .nav { font: 700 20px/1 var(--seasons); color: var(--roxo); white-space: nowrap; }
+  .nav { font: 700 20px/1 var(--seasons); color: #D8D8D8; white-space: nowrap; }
   .nav.work    { right: 395px; top: 10px; }
   .nav.about   { right: 228px; top: 10px; }
   .nav.contact { right: 51px;  top: 9px; }
   .header .nav { transform-origin: 50% 60%; transition: color .9s ease, transform .9s ease; }
   .header .estrela { transition: transform .9s ease; }
   .header .estrela:hover { transform: scale(1.08); transition: transform .4s ease; }
-  .header .nav:hover { color: #731212; transform: scale(1.08); transition: color .4s ease, transform .4s ease; }
+  .header .nav:hover { color: #84A9D9; transform: scale(1.08); transition: color .4s ease, transform .4s ease; }
 
   /* ── rodapé (igual às outras páginas) ── */
   .rodape { left: 0; right: 0; top: 4404px; height: 183px; z-index: 2; }
@@ -259,7 +259,7 @@
 
 <!-- header -->
 <header class="abs header">
-  <a href="index.html" aria-label="início"><img decoding="async" class="abs estrela" src="assets/estrela-roxa-q.webp" alt=""></a>
+  <a href="index.html" aria-label="início"><img decoding="async" class="abs estrela" src="assets/estrela-header.webp" alt=""></a>
   <a class="abs nav work" href="work.html">work</a>
   <a class="abs nav about" href="about.html">about</a>
   <a class="abs nav contact" href="contact.html">contact</a>
