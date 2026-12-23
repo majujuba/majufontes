@@ -35,9 +35,9 @@
   body { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
   a { color: inherit; text-decoration: none; }
 
-  /* Figma: /work · Desktop 1490 × 5898 — conteúdo centralizado, fundos de borda a borda */
-  .frame { position: relative; width: 100%; height: 5898px; overflow: hidden; overflow: clip; background: var(--cinza); }
-  .page { position: absolute; top: 0; left: 50%; margin-left: -745px; width: 1490px; height: 5898px; }
+  /* Figma: /work · Desktop 1490 × 6481 — conteúdo centralizado, fundos de borda a borda */
+  .frame { position: relative; width: 100%; height: 6481px; overflow: hidden; overflow: clip; background: var(--cinza); }
+  .page { position: absolute; top: 0; left: 50%; margin-left: -745px; width: 1490px; height: 6481px; }
   .abs { position: absolute; }
   iframe.abs { border: 0; background: transparent; display: block; pointer-events: none; }
 
@@ -64,38 +64,30 @@
   .titulo { left: 52px; top: 216px; font: 700 176px/154px var(--seasons);   /* 148 (Figma) → 160 → 176px; mesmo centro vertical */ color: var(--roxo); white-space: nowrap; }
   .titulo em { display: block; font-style: italic; }
 
-  /* ── lista de projetos (fundo cinza a partir de y 620) ── */
-  /* cada projeto: retângulo 317px de altura com "cantos de pixel" de 12px, alternando lado */
-  .projeto { left: 0; width: 1490px; height: 317px; color: var(--roxo); display: block; }
-  .projeto .imagem { position: absolute; top: 0; height: 317px; background: var(--roxo);
+  /* ── projetos: Figma "Work — v2" ──
+     duas colunas de 649px (x 72 e 769), a da direita 160px mais baixa; foto 649 × 811 com os cantinhos recortados (12px),
+     nome e área na mesma linha e a descrição embaixo. O topo de cada projeto vem no style (posição do Figma) */
+  .linha-topo { left: 72px; top: 801px; width: 1346px; height: 1px; background: linear-gradient(90deg, #3F3166 0%, #7E62CC 100%); }
+  .projeto { width: 649px; height: 932px; color: var(--roxo); display: block; }
+  .projeto.esq { left: 72px; }
+  .projeto.dir { left: 769px; }
+  .projeto .imagem { position: absolute; left: 0; top: 0; width: 100%; height: 811px; background: var(--roxo); overflow: hidden;
     transition: transform .9s ease;
-    /* cantos recortados (12px) direto no retângulo: sem quadradinhos por cima, não sobra fresta quando ele cresce no hover */
     clip-path: polygon(12px 0, calc(100% - 12px) 0, calc(100% - 12px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 12px), 0 calc(100% - 12px), 0 12px, 12px 12px); }
-  html:not(.celular) .projeto .imagem::before, html:not(.celular) .projeto .imagem::after,
-  html:not(.celular) .projeto .imagem > .c1, html:not(.celular) .projeto .imagem > .c2 { display: none; }
-  .projeto.esq .imagem { left: 53px; width: 988px; }
-  .projeto.dir .imagem { left: 428px; width: 1015px; }
-  .projeto .imagem::before, .projeto .imagem::after, .projeto .imagem > .c1, .projeto .imagem > .c2 {
-    content: ""; position: absolute; width: 13px; height: 13px; margin: -1px; background: var(--cinza); }
-  .projeto .imagem::before { left: 0; top: 0; }
-  .projeto .imagem::after  { right: 0; top: 0; }
-  .projeto .imagem > .c1   { left: 0; bottom: 0; }
-  .projeto .imagem > .c2   { right: 0; bottom: 0; }
-  .projeto h2 { position: absolute; font: 700 68px/48px var(--cambria); }
-  .projeto h2.duas { line-height: 55px; }
-  .projeto .area { position: absolute; font: 400 34px/30px var(--pixel); white-space: nowrap; }
-  .projeto p { position: absolute; font: 400 20px/23px var(--cambria); }
-  .projeto p em { font-style: italic; }
-  .projeto .espiral { position: absolute; width: 26px; height: 21px; }
-  /* ao passar o mouse: a imagem cresce um pouco (a espiral fica parada) */
+  .projeto h2 { position: absolute; left: 0; top: 827px; font: 700 40px/47px var(--cambria); white-space: nowrap; }
+  .projeto .area { position: absolute; right: 0; top: 848px; font: 400 18px/22px var(--pixel); white-space: nowrap; }
+  .projeto p { position: absolute; left: 0; top: 890px; font: 400 18px/21px var(--cambria); }
+  .projeto p em { font-style: italic; white-space: nowrap; }
+  /* ao passar o mouse: a imagem cresce um pouco */
   .projeto:hover .imagem { transform: scale(1.015); transition: transform .5s ease; }
-  .divisa { left: 53px; width: 1390px; height: 2px; }
+  html:not(.celular) .divisa, html:not(.celular) .so-celular { display: none; }   /* linhas entre os projetos: só no celular */
 
   /* flor do fim da página: Figma "desenho roxo" (1586 × 813 em −368, 5367): linha vinho + pixels roxos.
      A LINHA no Figma: x −201,1 / y 5434,8, com 1252,2 × 676,8; no arquivo animado: x 129,8 / y 52,6,
      com 812,4 × 438,8 do viewBox 863 × 486 (origem 105, 30) → escala 1,5414.
-     Pixels (bolinhas roxas) lidos da imagem do Figma da work (assets/desenho-vermelho-works.html). */
-  .flor-fim { left: -239.34px; top: 5399.92px; width: 1330.2px; height: 749.1px; }
+     Pixels (bolinhas roxas) lidos da imagem do Figma da work (assets/desenho-vermelho-works.html).
+     "Work — v2": a mesma flor, em −407, 5908 (39px para a esquerda e 541px para baixo) */
+  .flor-fim { left: -278.34px; top: 5940.92px; width: 1330.2px; height: 749.1px; }
 
   /* ── header (como a about, na cor do Figma da work: azul-claro com links roxos) ── */
   .header { position: fixed; left: 0; right: 0; top: 0; height: 42px; z-index: 10; background: var(--azul-header); }
@@ -110,7 +102,7 @@
   .header .nav:hover { color: #731212; transform: scale(1.08); transition: color .4s ease, transform .4s ease; }
 
   /* ── rodapé (igual à Home) ─────────────────── */
-  .rodape { left: 0; right: 0; top: 5715px; height: 183px; z-index: 2; }
+  .rodape { left: 0; right: 0; top: 6298px; height: 183px; z-index: 2; }
   .rodape::before { content: ""; position: absolute; top: 0; bottom: 0; left: -3000px; right: -3000px; background: var(--roxo); z-index: -1; }
   .rodape .contato { left: 60px; top: 46px; width: 365px; color: var(--branco); }
   .rodape .contato small { display: block; font: 400 20px/23px var(--cambria); }
@@ -133,14 +125,11 @@
   @media (prefers-reduced-motion: reduce) {
     .js .fade-in-element { opacity: 1; transform: none; transition: none; }
   }
-  /* fotos/vídeos dos projetos: só aparecem no celular (no computador os retângulos continuam roxos, como no Figma) */
   .projeto .capa-celular { display: none; }
-  /* computador: o gif de cada projeto preenche o retângulo, com o roxo (#3F3166) a 60% por cima;
-     com o mouse em cima, o roxo some em pixels a partir do mouse (canvas .veu, script no fim da página) */
-  .projeto .imagem { overflow: hidden; }
+  /* computador: a foto entra coberta pelo degradê roxo, que se desfaz em pixels quando o projeto aparece na tela
+     (canvas .veu, um pixel do canvas = um quadradinho; script no fim da página) */
   .projeto .capa-pc { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .projeto .veu { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .6; pointer-events: none; }
-  .projeto .imagem::before, .projeto .imagem::after, .projeto .imagem > .c1, .projeto .imagem > .c2 { z-index: 2; }
+  .projeto .veu { position: absolute; left: -1px; top: -1px; width: calc(100% + 2px); height: calc(100% + 2px); pointer-events: none; image-rendering: pixelated; }
   html.celular .projeto .capa-pc, html.celular .projeto .veu { display: none; }
 
   /* ══════════ VERSÃO CELULAR (só com html.celular — ver assets/celular.js; o desktop acima não muda) ══════════
@@ -163,16 +152,14 @@
     grid-column: 1 / -1; overflow: hidden;
     clip-path: polygon(0 12px, 12px 12px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 12px, 100% 12px, 100% calc(100% - 12px),
       calc(100% - 12px) calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 12px), 0 calc(100% - 12px)); }
-  html.celular .projeto .imagem::before, html.celular .projeto .imagem::after,
-  html.celular .projeto .imagem > .c1, html.celular .projeto .imagem > .c2 { display: none; }   /* cantos recortados acima */
   html.celular .projeto .capa-celular { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   html.celular .projeto:hover .imagem { transform: none; }
-  html.celular .projeto h2 { position: static; width: auto !important; max-width: 56vw; margin-top: 4vw;
+  html.celular .projeto h2 { position: static; white-space: normal; width: auto !important; max-width: 56vw; margin-top: 4vw;
     font-size: 10.67vw !important; line-height: 12.8vw !important; letter-spacing: -0.1vw !important; }   /* !important: alguns nomes têm medidas no style */
   html.celular .projeto h2.duas, html.celular .projeto[href="work-a-substancia.html"] h2 { line-height: 8.53vw !important; }   /* nomes em duas linhas */
   html.celular .projeto .area { position: static; margin-top: 4vw; max-width: 38vw; text-align: right; white-space: normal;
     font-size: 6.4vw; line-height: 5.6vw; }
-  html.celular .projeto p, html.celular .projeto .espiral { display: none; }
+  html.celular .projeto p, html.celular .linha-topo { display: none; }
   html.celular .divisa { position: relative; left: auto; top: auto !important; width: auto; height: 2px; margin: 10.13vw 12.53vw 10.13vw 14.13vw; }
   html.celular .rodape { margin-top: 16vw; }
 </style>
@@ -198,103 +185,93 @@
   <iframe class="abs flor-topo" id="flor-topo" src="assets/desenho-roxo-works.html?esperar" title="flor e pixels — roxo" scrolling="no" tabindex="-1" aria-hidden="true"></iframe>
   <h1 class="abs titulo fade-in-element" style="--atraso:.3s">projetos<em>works</em></h1>
 
-  <!-- projetos (posições do Figma; o topo de cada um = 620 + posição na seção) -->
-  <a class="abs projeto esq fade-in-element" style="top:757px" href="work-tiposp.html">
-    <span class="imagem"><video class="capa-pc" src="assets/works-desktop/tiposp.mp4" poster="assets/works-desktop/tiposp.webp" muted loop playsinline preload="none" aria-hidden="true"></video><canvas class="veu" aria-hidden="true"></canvas><video class="capa-celular" src="assets/works-celular/01-tiposp.mp4" poster="assets/works-celular/01-tiposp.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="c1"></span><span class="c2"></span></span>
-    <h2 style="left:1092px; top:32px; letter-spacing:-0.68px">TipoSP</h2>
-    <span class="area" style="left:1092px; top:119px">Web Design</span>
-    <p style="left:1092px; top:189px; width:319px">Um sistema com tradução da tipografia da cidade, desde o seu nascimento até o presente.</p>
-    <img decoding="async" class="espiral" style="left:1092px; top:296px" src="assets/espiral-roxa-works.svg" alt="">
+  <!-- projetos (Figma "Work — v2": duas colunas desencontradas; posições do Figma. No celular, uma coluna na ordem do código) -->
+  <div class="abs linha-topo fade-in-element"></div>
+  <a class="abs projeto esq fade-in-element" style="top:864px" href="work-tiposp.html">
+    <span class="imagem"><img class="capa-pc" src="assets/work/tiposp.webp" srcset="assets/work/tiposp-700.webp 700w, assets/work/tiposp.webp 1298w" sizes="44vw" alt="Cartazes do TipoSP colados numa parede" loading="lazy" decoding="async"><canvas class="veu" aria-hidden="true"></canvas><video class="capa-celular" src="assets/works-celular/01-tiposp.mp4" poster="assets/works-celular/01-tiposp.webp" muted loop playsinline preload="none" aria-hidden="true"></video></span>
+    <h2>TipoSP</h2>
+    <span class="area">Web Design</span>
+    <p style="width:397px">Um sistema com tradução da tipografia da cidade, desde o seu nascimento até o presente.</p>
   </a>
   <img decoding="async" class="abs divisa" style="top:1131px" src="assets/works-linha.svg" alt="">
 
-  <a class="abs projeto dir fade-in-element" style="top:1190px" href="work-vizao.html">
-    <span class="imagem"><video class="capa-pc" src="assets/works-desktop/vizao.mp4" poster="assets/works-desktop/vizao.webp" muted loop playsinline preload="none" aria-hidden="true"></video><canvas class="veu" aria-hidden="true"></canvas><img class="capa-celular" src="assets/works-celular/02-vizao.webp" alt="" loading="lazy" decoding="async"><span class="c1"></span><span class="c2"></span></span>
-    <h2 style="left:93px; top:32px">Vizão</h2>
-    <span class="area" style="left:93px; top:115px">Editorial</span>
-    <p style="left:93px; top:181px; width:282px">“Povos Originários estão revolucionando a ciência com seus conhecimentos ancestrais”</p>
-    <img decoding="async" class="espiral" style="left:93px; top:296px" src="assets/espiral-roxa-works.svg" alt="">
+  <a class="abs projeto dir fade-in-element" style="top:1024px" href="work-vizao.html">
+    <span class="imagem"><img class="capa-pc" src="assets/work/vizao.webp" alt="Capa da revista Vizão sobre a grama" loading="lazy" decoding="async"><canvas class="veu" aria-hidden="true"></canvas><img class="capa-celular" src="assets/works-celular/02-vizao.webp" alt="" loading="lazy" decoding="async"></span>
+    <h2>Vizão</h2>
+    <span class="area">Editorial</span>
+    <p style="width:460px">Revista sobre ansiedade climática e saberes ancestrais: “Povos Originários estão revolucionando a ciência”.</p>
   </a>
   <img decoding="async" class="abs divisa" style="top:1564px" src="assets/works-linha.svg" alt="">
 
-  <a class="abs projeto esq fade-in-element" style="top:1623px" href="work-gorducha.html">
-    <span class="imagem"><video class="capa-pc" src="assets/works-desktop/gorducha.mp4" poster="assets/works-desktop/gorducha.webp" muted loop playsinline preload="none" aria-hidden="true"></video><canvas class="veu" aria-hidden="true"></canvas><img class="capa-celular" src="assets/works-celular/03-gorducha.webp" alt="" loading="lazy" decoding="async"><span class="c1"></span><span class="c2"></span></span>
-    <h2 style="left:1092px; top:32px; letter-spacing:-2.04px">Gorducha</h2>
-    <span class="area" style="left:1092px; top:119px">Tipografia</span>
-    <p style="left:1092px; top:189px; width:295px">Um sistema tipográfico display inspirado em elementos orgânicos que busca resgatar a estética divertida dos anos 70.</p>
-    <img decoding="async" class="espiral" style="left:1092px; top:296px" src="assets/espiral-roxa-works.svg" alt="">
+  <a class="abs projeto esq fade-in-element" style="top:1892px" href="work-gorducha.html">
+    <span class="imagem"><img class="capa-pc" src="assets/work/gorducha.webp" srcset="assets/work/gorducha-700.webp 700w, assets/work/gorducha.webp 1298w" sizes="44vw" alt="Cartão com o nome Gorducha sobre sorvete rosa" loading="lazy" decoding="async"><canvas class="veu" aria-hidden="true"></canvas><img class="capa-celular" src="assets/works-celular/03-gorducha.webp" alt="" loading="lazy" decoding="async"></span>
+    <h2>Gorducha</h2>
+    <span class="area">Tipografia</span>
+    <p style="width:356px">Um sistema tipográfico display inspirado em elementos orgânicos que busca resgatar a estética divertida dos anos 70.</p>
   </a>
   <img decoding="async" class="abs divisa" style="top:1997px" src="assets/works-linha.svg" alt="">
 
-  <a class="abs projeto dir fade-in-element" style="top:2056px" href="work-dengo.html">
-    <span class="imagem"><video class="capa-pc" src="assets/works-desktop/dengo.mp4" poster="assets/works-desktop/dengo.webp" muted loop playsinline preload="none" aria-hidden="true"></video><canvas class="veu" aria-hidden="true"></canvas><img class="capa-celular" src="assets/works-celular/04-dengo.webp" alt="" loading="lazy" decoding="async"><span class="c1"></span><span class="c2"></span></span>
-    <h2 style="left:93px; top:32px; letter-spacing:-1.36px">Dengo</h2>
-    <span class="area" style="left:93px; top:115px">Estampas</span>
-    <p style="left:93px; top:181px; width:238px">Investiga a diversidade cultural brasileira e traduz visualmente em uma identidade gráfica.</p>
-    <img decoding="async" class="espiral" style="left:93px; top:296px" src="assets/espiral-roxa-works.svg" alt="">
+  <a class="abs projeto dir fade-in-element" style="top:2052px" href="work-dengo.html">
+    <span class="imagem"><img class="capa-pc" src="assets/home/dengo.webp" srcset="assets/home/dengo-820.webp 820w, assets/home/dengo.webp 1298w" sizes="44vw" alt="Embalagens de chocolate Dengo com estampas coloridas" loading="lazy" decoding="async"><canvas class="veu" aria-hidden="true"></canvas><img class="capa-celular" src="assets/works-celular/04-dengo.webp" alt="" loading="lazy" decoding="async"></span>
+    <h2>Dengo</h2>
+    <span class="area">Estampas</span>
+    <p style="width:366px">Investiga a diversidade cultural brasileira e traduz visualmente em uma identidade gráfica.</p>
   </a>
   <img decoding="async" class="abs divisa" style="top:2430px" src="assets/works-linha.svg" alt="">
 
-  <a class="abs projeto esq fade-in-element" style="top:2489px" href="work-a-substancia.html">
-    <span class="imagem"><video class="capa-pc" src="assets/works-desktop/substancia.mp4" poster="assets/works-desktop/substancia.webp" muted loop playsinline preload="none" aria-hidden="true"></video><canvas class="veu" aria-hidden="true"></canvas><video class="capa-celular" src="assets/works-celular/05-substancia.mp4" poster="assets/works-celular/05-substancia.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="c1"></span><span class="c2"></span></span>
-    <h2 style="left:1092px; top:32px; letter-spacing:-1.36px">Substância</h2>
-    <span class="area" style="left:1092px; top:119px">Motion Design</span>
-    <p style="left:1092px; top:189px; width:278px">Abertura de um audiovisual criada para o filme <em>A Substância (2024)</em>.</p>
-    <img decoding="async" class="espiral" style="left:1092px; top:296px" src="assets/espiral-roxa-works.svg" alt="">
+  <a class="abs projeto esq fade-in-element" style="top:2941px" href="work-a-substancia.html">
+    <span class="imagem"><img class="capa-pc" src="assets/work/substancia.webp" srcset="assets/work/substancia-700.webp 700w, assets/work/substancia.webp 790w" sizes="44vw" alt="Olhos coloridos da abertura de A Substância" loading="lazy" decoding="async"><canvas class="veu" aria-hidden="true"></canvas><video class="capa-celular" src="assets/works-celular/05-substancia.mp4" poster="assets/works-celular/05-substancia.webp" muted loop playsinline preload="none" aria-hidden="true"></video></span>
+    <h2>A Substância</h2>
+    <span class="area">Motion Design</span>
+    <p style="width:377px">Abertura de um audiovisual criada para o filme <em>A Substância</em> (2024).</p>
   </a>
   <img decoding="async" class="abs divisa" style="top:2863px" src="assets/works-linha.svg" alt="">
 
-  <a class="abs projeto dir fade-in-element" style="top:2922px" href="work-nsg.html">
-    <span class="imagem"><video class="capa-pc" src="assets/works-desktop/nsg.mp4" poster="assets/works-desktop/nsg.webp" muted loop playsinline preload="none" aria-hidden="true"></video><canvas class="veu" aria-hidden="true"></canvas><img class="capa-celular" src="assets/works-celular/06-nsg.webp" alt="" loading="lazy" decoding="async"><span class="c1"></span><span class="c2"></span></span>
-    <h2 style="left:93px; top:32px; letter-spacing:-1.36px">NSG</h2>
-    <span class="area" style="left:93px; top:115px">Identidade Visual</span>
-    <p style="left:93px; top:181px; width:254px; letter-spacing:-0.16px">Rebranding para o time de e-sports <em>Noise Gaming,</em> focado em video games de futebol.</p>
-    <img decoding="async" class="espiral" style="left:93px; top:296px" src="assets/espiral-roxa-works.svg" alt="">
+  <a class="abs projeto dir fade-in-element" style="top:3080px" href="work-nsg.html">
+    <span class="imagem"><img class="capa-pc" src="assets/work/nsg.webp" srcset="assets/work/nsg-700.webp 700w, assets/work/nsg.webp 1001w" sizes="44vw" alt="Logo da NSG sobre fundo verde-escuro" loading="lazy" decoding="async"><canvas class="veu" aria-hidden="true"></canvas><img class="capa-celular" src="assets/works-celular/06-nsg.webp" alt="" loading="lazy" decoding="async"></span>
+    <h2>NSG</h2>
+    <span class="area">Identidade Visual</span>
+    <p style="width:361px">Rebrand do time de e-sports Noise Gaming, focado em jogos de futebol.</p>
   </a>
   <img decoding="async" class="abs divisa" style="top:3296px" src="assets/works-linha.svg" alt="">
 
-  <a class="abs projeto esq fade-in-element" style="top:3355px" href="work-lord-ruthven.html">
-    <span class="imagem"><video class="capa-pc" src="assets/works-desktop/lord.mp4" poster="assets/works-desktop/lord.webp" muted loop playsinline preload="none" aria-hidden="true"></video><canvas class="veu" aria-hidden="true"></canvas><img class="capa-celular" src="assets/works-celular/07-lord.webp" alt="" loading="lazy" decoding="async"><span class="c1"></span><span class="c2"></span></span>
-    <h2 class="duas" style="left:1092px; top:18px; width:338px; letter-spacing:-1.36px">Lord Ruthven</h2>
-    <span class="area" style="left:1092px; top:157px">Experimentação</span>
-    <p style="left:1092px; top:211px; width:295px">Transformar um incômodo em experimento digital para as<br>redes sociais.</p>
-    <img decoding="async" class="espiral" style="left:1092px; top:296px" src="assets/espiral-roxa-works.svg" alt="">
+  <a class="abs projeto esq fade-in-element" style="top:3969px" href="work-lord-ruthven.html">
+    <span class="imagem"><img class="capa-pc" src="assets/work/lord.webp" srcset="assets/work/lord-700.webp 700w, assets/work/lord.webp 864w" sizes="44vw" alt="Colagem do Lord Ruthven com a frase Edward não é vampiro" loading="lazy" decoding="async"><canvas class="veu" aria-hidden="true"></canvas><img class="capa-celular" src="assets/works-celular/07-lord.webp" alt="" loading="lazy" decoding="async"></span>
+    <h2 class="duas">Lord Ruthven</h2>
+    <span class="area">Experimentação</span>
+    <p style="width:350px">Transformar um incômodo em experimento digital para as redes sociais.</p>
   </a>
   <img decoding="async" class="abs divisa" style="top:3729px" src="assets/works-linha.svg" alt="">
 
-  <a class="abs projeto dir fade-in-element" style="top:3788px" href="work-recorte.html">
-    <span class="imagem"><video class="capa-pc" src="assets/works-desktop/recorte.mp4" poster="assets/works-desktop/recorte.webp" muted loop playsinline preload="none" aria-hidden="true"></video><canvas class="veu" aria-hidden="true"></canvas><img class="capa-celular" src="assets/works-celular/08-recorte.webp" alt="" loading="lazy" decoding="async"><span class="c1"></span><span class="c2"></span></span>
-    <h2 style="left:93px; top:32px; letter-spacing:-1.36px">Recorte</h2>
-    <span class="area" style="left:93px; top:115px">Livreto - Editorial</span>
-    <p style="left:93px; top:181px; width:263px; letter-spacing:-0.2px">Selecionar conteúdos da Revista Recorte e diagramá-los no modelo de livreto físico.</p>
-    <img decoding="async" class="espiral" style="left:93px; top:296px" src="assets/espiral-roxa-works.svg" alt="">
+  <a class="abs projeto dir fade-in-element" style="top:4108px" href="work-recorte.html">
+    <span class="imagem"><img class="capa-pc" src="assets/work/recorte.webp" srcset="assets/work/recorte-700.webp 700w, assets/work/recorte.webp 1298w" sizes="44vw" alt="Páginas abertas do livreto da Revista Recorte" loading="lazy" decoding="async"><canvas class="veu" aria-hidden="true"></canvas><img class="capa-celular" src="assets/works-celular/08-recorte.webp" alt="" loading="lazy" decoding="async"></span>
+    <h2 class="duas">Recorte Livreto</h2>
+    <span class="area">Editorial</span>
+    <p style="width:410px">Conteúdos da Revista Recorte selecionados e diagramados em um livreto físico.</p>
   </a>
   <img decoding="async" class="abs divisa" style="top:4162px" src="assets/works-linha.svg" alt="">
 
-  <a class="abs projeto esq fade-in-element" style="top:4221px" href="work-kit-kat.html">
-    <span class="imagem"><video class="capa-pc" src="assets/works-desktop/kitkat.mp4" poster="assets/works-desktop/kitkat.webp" muted loop playsinline preload="none" aria-hidden="true"></video><canvas class="veu" aria-hidden="true"></canvas><img class="capa-celular" src="assets/works-celular/09-kitkat.webp" alt="" loading="lazy" decoding="async"><span class="c1"></span><span class="c2"></span></span>
-    <h2 style="left:1092px; top:32px; letter-spacing:-2.72px">Kit Kat</h2>
-    <span class="area" style="left:1092px; top:119px">Embalagem</span>
-    <p style="left:1092px; top:189px; width:295px">Projeto se inicia sobre o momento do “break” como recorte temático, construímos uma linha de sabores pro público-alvo jovem.</p>
-    <img decoding="async" class="espiral" style="left:1092px; top:296px" src="assets/espiral-roxa-works.svg" alt="">
+  <!-- o Kit Kat não está no layout novo do computador ("Work — v2"): só aparece no celular -->
+  <a class="abs projeto so-celular fade-in-element" href="work-kit-kat.html">
+    <span class="imagem"><img class="capa-celular" src="assets/works-celular/09-kitkat.webp" alt="" loading="lazy" decoding="async"></span>
+    <h2>Kit Kat</h2>
+    <span class="area">Embalagem</span>
   </a>
   <img decoding="async" class="abs divisa" style="top:4595px" src="assets/works-linha.svg" alt="">
 
-  <a class="abs projeto dir fade-in-element" style="top:4654px" href="work-fosforo.html">
-    <span class="imagem"><video class="capa-pc" src="assets/works-desktop/fosforo.mp4" poster="assets/works-desktop/fosforo.webp" muted loop playsinline preload="none" aria-hidden="true"></video><canvas class="veu" aria-hidden="true"></canvas><video class="capa-celular" src="assets/works-celular/10-fosforo.mp4" poster="assets/works-celular/10-fosforo.webp" muted loop playsinline preload="none" aria-hidden="true"></video><span class="c1"></span><span class="c2"></span></span>
-    <h2 style="left:93px; top:32px; letter-spacing:-1.36px">Fósforo</h2>
-    <span class="area" style="left:93px; top:115px">Embalagem</span>
-    <p style="left:93px; top:181px; width:249px; letter-spacing:-0.2px">Redesign de embalagem para a marca <em>Fósforo Paraná</em>, com o objetivo de atualizar a embalagem da marca.</p>
-    <img decoding="async" class="espiral" style="left:93px; top:296px" src="assets/espiral-roxa-works.svg" alt="">
+  <a class="abs projeto dir fade-in-element" style="top:5136px" href="work-fosforo.html">
+    <span class="imagem"><img class="capa-pc" src="assets/work/fosforo.webp" srcset="assets/work/fosforo-700.webp 700w, assets/work/fosforo.webp 864w" sizes="44vw" alt="Caixa dos fósforos Paraná" loading="lazy" decoding="async"><canvas class="veu" aria-hidden="true"></canvas><video class="capa-celular" src="assets/works-celular/10-fosforo.mp4" poster="assets/works-celular/10-fosforo.webp" muted loop playsinline preload="none" aria-hidden="true"></video></span>
+    <h2>Fósforo</h2>
+    <span class="area">Embalagem</span>
+    <p style="width:428px">Redesign de embalagem para a marca <em>Fósforo Paraná</em>, com o objetivo de atualizar a embalagem da marca.</p>
   </a>
   <img decoding="async" class="abs divisa" style="top:5028px" src="assets/works-linha.svg" alt="">
 
-  <a class="abs projeto esq fade-in-element" style="top:5087px" href="work-cartaz-granado.html">
-    <span class="imagem"><video class="capa-pc" src="assets/works-desktop/granado.mp4" poster="assets/works-desktop/granado.webp" muted loop playsinline preload="none" aria-hidden="true"></video><canvas class="veu" aria-hidden="true"></canvas><img class="capa-celular" src="assets/works-celular/11-granado.webp" alt="" loading="lazy" decoding="async"><span class="c1"></span><span class="c2"></span></span>
-    <h2 class="duas" style="left:1092px; top:18px; width:338px; letter-spacing:-1.36px">Cartaz Granado</h2>
-    <span class="area" style="left:1092px; top:157px">Ritmo Visual</span>
-    <p style="left:1092px; top:211px; width:295px">Composição de elementos livre, com a escolha dos elementos para a marca Granado.</p>
-    <img decoding="async" class="espiral" style="left:1092px; top:296px" src="assets/espiral-roxa-works.svg" alt="">
+  <a class="abs projeto esq fade-in-element" style="top:4997px" href="work-cartaz-granado.html">
+    <span class="imagem"><img class="capa-pc" src="assets/work/granado.webp" srcset="assets/work/granado-700.webp 700w, assets/work/granado.webp 1298w" sizes="44vw" alt="Cartaz da Granado ao ar livre, entre frutas e plantas" loading="lazy" decoding="async"><canvas class="veu" aria-hidden="true"></canvas><img class="capa-celular" src="assets/works-celular/11-granado.webp" alt="" loading="lazy" decoding="async"></span>
+    <h2 class="duas">Cartaz Granado</h2>
+    <span class="area">Cartaz</span>
+    <p style="width:460px">Composição de elementos livre, com a escolha dos elementos para a marca Granado.</p>
   </a>
 
   <!-- flor do fim da página (fica por trás do rodapé) — sem a animação de desenho (pedido dela): já aparece pronta, só ondula e os pixels piscam -->
@@ -344,66 +321,42 @@
 <!-- cursor com rastro de pixels -->
 <!-- pausa as animações pesadas enquanto a página rola -->
 <script>
-/* computador: o roxo por cima de cada gif some em pixels a partir do mouse quando ele entra no retângulo,
-   e volta (também em pixels, a partir de onde o mouse saiu) quando ele sai */
+/* computador: cada foto começa coberta pelo degradê roxo, que se desfaz em pixels quando o projeto entra na tela (uma vez) */
 (() => {
-  const html = document.documentElement, LADO = 14, DURA = 900, ESPALHA = 0.22, COR = ['#3F3166', '#7E62CC'];   // gradiente da esquerda (0%) para a direita (100%)
-  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('.projeto').forEach(proj => {
-    const img = proj.querySelector('.imagem'), tela = img.querySelector('.veu');
-    if (!tela) return;
-    const ctx = tela.getContext('2d');
-    let dpr = 1, W = 0, H = 0, nx = 0, ny = 0, cheio = [], quadro = 0;
-    function prepara() {
-      const w = img.offsetWidth, h = img.offsetHeight;
-      if (w === W && h === H) return;
-      W = w; H = h;
-      dpr = Math.min(2, devicePixelRatio || 1);
-      tela.width = Math.ceil(W * dpr); tela.height = Math.ceil(H * dpr);
-      ctx.setTransform(1, 0, 0, 1, 0, 0);   // desenha em pixels inteiros da tela: sem frestas entre os quadrados
-      nx = Math.ceil(W / LADO); ny = Math.ceil(H / LADO);
-      cheio = new Array(nx * ny).fill(true);
-      desenha();
+  const html = document.documentElement, NX = 46, NY = 58, DURA = 1100, ESPALHA = 0.3, COR = [[63, 49, 102], [126, 98, 204]];   // #3F3166 → #7E62CC, da esquerda para a direita
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting || html.classList.contains('celular')) return;
+    io.unobserve(e.target);
+    e.target.__desfaz();
+  }), { threshold: 0.2 });
+  document.querySelectorAll('.projeto .veu').forEach(tela => {
+    const ctx = tela.getContext('2d'), img = tela.parentElement;
+    tela.width = NX; tela.height = NY;
+    for (let i = 0; i < NX; i++) {
+      const k = i / (NX - 1);
+      ctx.fillStyle = 'rgb(' + COR[0].map((c, n) => Math.round(c + (COR[1][n] - c) * k)).join() + ')';
+      ctx.fillRect(i, 0, 1, NY);
     }
-    function desenha() {
-      ctx.clearRect(0, 0, tela.width, tela.height);
-      const g = ctx.createLinearGradient(0, 0, tela.width, 0); g.addColorStop(0, COR[0]); g.addColorStop(1, COR[1]);
-      ctx.fillStyle = g;
-      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++)
-        if (cheio[j * nx + i]) { const x = Math.floor(i * LADO * dpr), y = Math.floor(j * LADO * dpr); ctx.fillRect(x, y, Math.floor((i + 1) * LADO * dpr) - x, Math.floor((j + 1) * LADO * dpr) - y); }
-    }
-    // ponto do mouse dentro do retângulo, em px da página (a composição pode estar em escala: celular.js)
-    function ponto(e) {
-      const r = retangulo(img), k = window.escalaPagina || 1;
-      return [(e.clientX - r.left) / k, (e.clientY - r.top) / k];
-    }
-    function anima(e, enchendo) {
-      prepara();
-      cancelAnimationFrame(quadro);
-      if (calmo) { cheio.fill(enchendo); desenha(); return; }
-      const [mx, my] = ponto(e);
-      // quanto mais longe do mouse, mais tarde o quadradinho muda (com um pouco de acaso)
-      const longe = Math.max(Math.hypot(mx, my), Math.hypot(W - mx, my), Math.hypot(mx, H - my), Math.hypot(W - mx, H - my)) || 1;
+    img.__desfaz = () => {
+      // de baixo para cima, no sentido da rolagem, com um pouco de acaso
       const t = [];
-      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
-        const d = Math.hypot((i + .5) * LADO - mx, (j + .5) * LADO - my) / longe;
-        t.push(d * (1 - ESPALHA) + Math.random() * ESPALHA);
-      }
-      const t0 = performance.now();
+      for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) t.push((1 - j / NY) * (1 - ESPALHA) + Math.random() * ESPALHA);
+      let t0 = 0;
       const passo = agora => {
-        const p = Math.min(1, (agora - t0) / DURA);
-        let mudou = false;
-        for (let c = 0; c < t.length; c++) if (t[c] <= p && cheio[c] !== enchendo) { cheio[c] = enchendo; mudou = true; }
-        if (mudou) desenha();
-        if (p < 1) quadro = requestAnimationFrame(passo);
+        if (!t0) t0 = agora;
+        const p = (agora - t0) / DURA;
+        for (let c = 0; c < t.length; c++) if (t[c] <= p) { ctx.clearRect(c % NX, Math.floor(c / NX), 1, 1); t[c] = 9; }
+        if (p < 1) requestAnimationFrame(passo); else tela.remove();
       };
-      quadro = requestAnimationFrame(passo);
-    }
-    prepara();
-    img.addEventListener('mouseenter', e => { if (!html.classList.contains('celular')) anima(e, false); });
-    img.addEventListener('mouseleave', e => { if (!html.classList.contains('celular')) anima(e, true); });
-    addEventListener('celular-mudou', () => { W = 0; prepara(); });
+      // espera a foto estar pronta, para o roxo não se abrir em cima do vazio
+      const foto = img.querySelector('.capa-pc'), vai = () => setTimeout(() => requestAnimationFrame(passo), 250);
+      if (foto.complete) vai(); else { foto.addEventListener('load', vai, { once: true }); foto.addEventListener('error', vai, { once: true }); }
+    };
+    quandoCarregar(() => io.observe(img));
   });
+  // a janela mudou do celular para o computador: confere de novo os que ainda estão cobertos
+  addEventListener('celular-mudou', () => document.querySelectorAll('.projeto .veu').forEach(t => { io.unobserve(t.parentElement); io.observe(t.parentElement); }));
 })();
 </script>
 <script src="assets/desempenho.js"></script>
