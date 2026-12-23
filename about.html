@@ -97,10 +97,10 @@
   .botao-pixel:hover, .js .botao-pixel.fade-in-element.visivel:hover { transform: scale(1.04); transition: color .4s ease, transform .4s ease; }   /* texto mantém a cor padrão */
   .botao-pixel:active, .js .botao-pixel.fade-in-element.visivel:active { transform: scale(.98); transition-duration: .1s; }
 
-  /* ── header (igual à Home, nas cores do Figma da about: cinza com links roxos) ── */
-  .header { position: fixed; left: 0; right: 0; top: 0; height: 42px; z-index: 10; background: var(--cinza); }
+  /* ── header (como a home: roxa com links em cinza-claro) ── */
+  .header { position: fixed; left: 0; right: 0; top: 0; height: 42px; z-index: 10; background: var(--roxo); }
   .header .estrela { left: 51px; top: 5px; width: 32px; height: 32px; }
-  .nav { font: 700 20px/1 var(--seasons); color: var(--roxo); white-space: nowrap; }
+  .nav { font: 700 20px/1 var(--seasons); color: var(--cinza); white-space: nowrap; }
   .nav.work    { right: 395px; top: 10px; }
   .nav.about   { right: 228px; top: 10px; }
   .nav.contact { right: 51px;  top: 9px; }
@@ -243,8 +243,7 @@
 
 <!-- header -->
 <header class="abs header">
-  <!-- estrela roxa: a da Home é cinza e sumiria no fundo cinza desta header -->
-  <a href="index.html" aria-label="início"><img decoding="async" class="abs estrela" src="assets/estrela-roxa-q.webp" alt=""></a>
+  <a href="index.html" aria-label="início"><img decoding="async" class="abs estrela" src="assets/estrela-header.webp" alt=""></a>
   <a class="abs nav work" href="work.html">work</a>
   <a class="abs nav about" href="about.html">about</a>
   <a class="abs nav contact" href="contact.html">contact</a>
