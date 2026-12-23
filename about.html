@@ -67,9 +67,20 @@
   .ola-espiral { left: 671px; top: 401px; width: 26px; height: 21px; }
   .ola-texto { left: 60px; top: 459px; width: 485px; font: 400 24px/24px var(--cambria); color: var(--cinza); }
 
+  /* computador: Figma "/about" novo — foto mais forte (70%), fundo terminando em #577AAA e corte reto embaixo, sem o esfumado.
+     Como nas páginas de projeto, o topo inteiro (foto, flor e textos) fica parado e a parte azul (.works-bg) sobe por cima dele */
+  html:not(.celular) .frame { clip-path: inset(0); }   /* o topo parado não aparece além do rodapé no fim da rolagem */
+  html:not(.celular) .topo { position: fixed; top: 0; left: calc(var(--larg, 100vw) / 2 - 745px); width: 1490px; height: 708px; }
+  html:not(.celular) .hero-bg { background: linear-gradient(180deg, #250540 34px, #577AAA 100%); }
+  html:not(.celular) .hero-foto { opacity: .7; }
+  html:not(.celular) .hero-fundo { display: none; }
+  /* todo coberto pela parte azul: não precisa ser desenhado nem animar */
+  html:not(.celular) .topo.coberto { visibility: hidden; }
+  html:not(.celular) .topo.coberto .flor-topo { display: none; }
+
   /* ── works: faixa com as áreas + quem sou / o que construo / para onde caminho ── */
-  .works-bg { left: -3000px; right: -3000px; top: 704px; height: 1015px; background: var(--azul-about); }
-  .faixa { left: -73px; top: 711.5px; width: 1670.5px; height: 284.3px; overflow: visible; }
+  .works-bg { left: -3000px; right: -3000px; top: min(704px, calc(100vh / var(--escala, 1) - 5px)); bottom: 183px; background: var(--azul-about); }
+  .faixa { left: -73px; top: 738.5px; width: 1670.5px; height: 284.3px; overflow: visible; }
   .bloco { color: var(--roxo); }
   .bloco h3 { font: 700 20px/1.3 var(--pixel); letter-spacing: 1.2px; text-transform: uppercase; }
   .bloco p  { margin-top: 10px; font: 400 18px/21px var(--cambria); }
@@ -187,7 +198,8 @@
 
 <div class="frame"><main class="page">
 
-  <!-- topo -->
+  <!-- topo (no computador fica parado e a parte azul sobe por cima) -->
+  <div class="topo" id="topo">
   <div class="abs hero-bg" data-cursor-bg="dark"></div>
   <!-- GIF do Figma (exportação: images/2b0e5badf…, 1920 × 1080, 60 quadros) -->
   <div class="abs hero-foto decor">
@@ -201,6 +213,7 @@
   <h1 class="abs ola fade-in-element" style="--atraso:.3s" data-cursor-bg="dark">oii, sou maju</h1>
   <img decoding="async" class="abs ola-espiral decor fade-in-element" style="--atraso:.3s" src="assets/about-espiral.svg" alt="">
   <p class="abs ola-texto fade-in-element" style="--atraso:.6s" data-cursor-bg="dark">movida pela imensa diversidade de criações, pelas conexões inesperadas e pela inquietude de explorar novos caminhos.</p>
+  </div>
 
   <!-- works -->
   <div class="abs works-bg"></div>
@@ -265,6 +278,14 @@
   } catch (e) {} };
   f.addEventListener('load', ajustaLinha); ajustaLinha();
   addEventListener('celular-mudou', ajustaLinha);
+})();
+</script>
+<script>
+/* computador: quando a parte azul já cobriu o topo inteiro, ele para de ser desenhado (volta ao subir a página) */
+(() => {
+  const topo = document.getElementById('topo'), azul = document.querySelector('.works-bg');
+  const ve = () => topo.classList.toggle('coberto', !document.documentElement.classList.contains('celular') && retangulo(azul).top < -20);
+  addEventListener('scroll', ve, { passive: true }); addEventListener('resize', ve); addEventListener('celular-mudou', ve); ve();
 })();
 </script>
 <!-- faixa roxa com as palavras em movimento -->
