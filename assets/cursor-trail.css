@@ -14,20 +14,21 @@
   #cts-cursor.cts-show { opacity: 1; }
   #cts-cursor.cts-hide { opacity: 0; }
   #cts-cursor svg {
-    position: absolute; left: 0; top: 0; height: 24px; width: auto; fill: currentColor;
+    position: absolute; left: 0; top: 0; height: 23.52px; width: auto; fill: currentColor;
     transform-origin: 2% 2.5%; transform: translate(-2%, -2.5%) scale(1);
     transition: opacity .12s, transform .15s;
   }
-  #cts-cursor .cts-l { opacity: 0; }
-  #cts-cursor.cts-link .cts-n { opacity: 0; }
-  #cts-cursor.cts-link .cts-l { opacity: 1; transform: translate(-2%, -2.5%) scale(1.15); }
+  /* TESTE: seta sempre preenchida (.cts-l) e tudo 2% menor (eram 24, 26 e 24px); nos links ela só cresce.
+     Para voltar ao contorno: .cts-l { opacity: 0 } e, no .cts-link, .cts-n { opacity: 0 } e .cts-l { opacity: 1 } */
+  #cts-cursor .cts-n { opacity: 0; }
+  #cts-cursor.cts-link .cts-l { transform: translate(-2%, -2.5%) scale(1.15); }
   #cts-cursor.cts-down svg { transform: translate(-2%, -2.5%) scale(.88); }
   /* cursor de texto: o "I" desenhado (cursor-texto.png, já na cor da seta), centrado no ponteiro */
-  #cts-cursor .cts-t { position: absolute; left: 0; top: 0; width: auto; height: 26px; max-width: none; opacity: 0;
+  #cts-cursor .cts-t { position: absolute; left: 0; top: 0; width: auto; height: 25.48px; max-width: none; opacity: 0;
     transform: translate(-50%, -50%); transition: opacity .12s; display: block; }
   /* cursor de segurar: a bolinha desenhada (cursor-segurar.png, já roxa), centrada no ponteiro;
      ao clicar e segurar ela encolhe um pouco, como se apertasse */
-  #cts-cursor .cts-s { position: absolute; left: 0; top: 0; width: 24px; height: auto; max-width: none; opacity: 0; display: block;
+  #cts-cursor .cts-s { position: absolute; left: 0; top: 0; width: 23.52px; height: auto; max-width: none; opacity: 0; display: block;
     transform: translate(-50%, -50%); transition: opacity .12s, transform .15s; }
   #cts-cursor.cts-segurar .cts-n, #cts-cursor.cts-segurar .cts-l { opacity: 0; }
   #cts-cursor.cts-segurar .cts-s { opacity: 1; }
