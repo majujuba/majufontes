@@ -34,9 +34,9 @@
   body { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
   a { color: inherit; text-decoration: none; }
 
-  /* Figma: /work · Desktop 1490 × 6481 — conteúdo centralizado, fundos de borda a borda */
-  .frame { position: relative; width: 100%; height: 6481px; overflow: hidden; overflow: clip; background: var(--cinza); }
-  .page { position: absolute; top: 0; left: 50%; margin-left: -745px; width: 1490px; height: 6481px; }
+  /* Figma: /work · Desktop 1490 × 5889 — conteúdo centralizado, fundos de borda a borda */
+  .frame { position: relative; width: 100%; height: 5889px; overflow: hidden; overflow: clip; background: var(--cinza); }
+  .page { position: absolute; top: 0; left: 50%; margin-left: -745px; width: 1490px; height: 5889px; }
   .abs { position: absolute; }
   iframe.abs { border: 0; background: transparent; display: block; pointer-events: none; }
 
@@ -63,10 +63,14 @@
   .titulo { left: 52px; top: 216px; font: 700 176px/154px var(--seasons);   /* 148 (Figma) → 160 → 176px; mesmo centro vertical */ color: var(--roxo); white-space: nowrap; }
   .titulo em { display: block; font-style: italic; }
 
+  /* computador, Figma atualizado em 2026-12-23: a página começa direto nos projetos, sem degradê, flor e título.
+     Tudo isso continua no celular; no computador o título fica só para leitores de tela e buscadores */
+  html:not(.celular) .hero-bg, html:not(.celular) .flor-topo { display: none; }
+  html:not(.celular) .titulo { left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
   /* ── projetos: Figma "Work — v2" ──
      duas colunas de 649px (x 72 e 769), a da direita 160px mais baixa; foto 649 × 811 com os cantinhos recortados (12px),
      nome e área na mesma linha e a descrição embaixo. O topo de cada projeto vem no style (posição do Figma) */
-  .linha-topo { left: 72px; top: 801px; width: 1346px; height: 1px; background: linear-gradient(90deg, #3F3166 0%, #7E62CC 100%); }
   .projeto { width: 649px; height: 932px; color: var(--roxo); display: block; }
   .projeto.esq { left: 72px; }
   .projeto.dir { left: 769px; }
@@ -85,8 +89,9 @@
      A LINHA no Figma: x −201,1 / y 5434,8, com 1252,2 × 676,8; no arquivo animado: x 129,8 / y 52,6,
      com 812,4 × 438,8 do viewBox 863 × 486 (origem 105, 30) → escala 1,5414.
      Pixels (bolinhas roxas) lidos da imagem do Figma da work (assets/desenho-vermelho-works.html).
-     "Work — v2": a mesma flor, em −407, 5908 (39px para a esquerda e 541px para baixo) */
-  .flor-fim { left: -278.34px; top: 5940.92px; width: 1330.2px; height: 749.1px; }
+     "Work — v2": a mesma flor, em −407, 5908 (39px para a esquerda e 541px para baixo).
+     Sem o topo (2026-12-23): em −507, 5375 */
+  .flor-fim { left: -378.34px; top: 5407.92px; width: 1330.2px; height: 749.1px; }
 
   /* ── header (como a home: roxa com links em cinza-claro) ── */
   .header { position: fixed; left: 0; right: 0; top: 0; height: 42px; z-index: 10; background: var(--roxo); }
@@ -101,7 +106,7 @@
   .header .nav:hover { color: #84A9D9; transform: scale(1.08); transition: color .4s ease, transform .4s ease; }
 
   /* ── rodapé (igual à Home) ─────────────────── */
-  .rodape { left: 0; right: 0; top: 6298px; height: 183px; z-index: 2; }
+  .rodape { left: 0; right: 0; top: 5706px; height: 183px; z-index: 2; }
   .rodape::before { content: ""; position: absolute; top: 0; bottom: 0; left: -3000px; right: -3000px; background: var(--roxo); z-index: -1; }
   .rodape .contato { left: 60px; top: 46px; width: 365px; color: var(--branco); }
   .rodape .contato small { display: block; font: 400 20px/23px var(--cambria); }
@@ -155,7 +160,7 @@
   html.celular .projeto h2.duas, html.celular .projeto[href="work-a-substancia.html"] h2 { line-height: 8.53vw !important; }   /* nomes em duas linhas */
   html.celular .projeto .area { position: static; margin-top: 4vw; max-width: 38vw; text-align: right; white-space: normal;
     font-size: 6.4vw; line-height: 5.6vw; }
-  html.celular .projeto p, html.celular .linha-topo { display: none; }
+  html.celular .projeto p { display: none; }
   html.celular .divisa { position: relative; left: auto; top: auto !important; width: auto; height: 2px; margin: 10.13vw 12.53vw 10.13vw 14.13vw; }
   html.celular .rodape { margin-top: 16vw; }
 </style>
@@ -178,12 +183,11 @@
 
   <!-- topo -->
   <div class="abs hero-bg" data-cursor-bg="dark"></div>
-  <iframe class="abs flor-topo" id="flor-topo" src="assets/desenho-roxo-works.html?esperar" title="flor e pixels — roxo" scrolling="no" tabindex="-1" aria-hidden="true"></iframe>
+  <iframe class="abs flor-topo" id="flor-topo" src="assets/desenho-roxo-works.html?esperar" title="flor e pixels — roxo" scrolling="no" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
   <h1 class="abs titulo fade-in-element" style="--atraso:.3s">projetos<em>works</em></h1>
 
   <!-- projetos (Figma "Work — v2": duas colunas desencontradas; posições do Figma. No celular, uma coluna na ordem do código) -->
-  <div class="abs linha-topo fade-in-element"></div>
-  <a class="abs projeto esq fade-in-element" style="top:864px" href="work-tiposp.html">
+  <a class="abs projeto esq fade-in-element" style="top:102px" href="work-tiposp.html">
     <span class="imagem"><img class="capa-pc" src="assets/work/tiposp-g.webp" srcset="assets/work/tiposp-900.webp 900w, assets/work/tiposp-g.webp 1600w" sizes="44vw" alt="Cartazes do TipoSP colados numa parede" loading="lazy" decoding="async"><video class="capa-celular" src="assets/works-celular/01-tiposp-g.mp4" poster="assets/works-celular/01-tiposp-g.webp" muted loop playsinline preload="none" aria-hidden="true"></video></span>
     <h2>TipoSP</h2>
     <span class="area">Web Design</span>
@@ -191,7 +195,7 @@
   </a>
   <img decoding="async" class="abs divisa" style="top:1131px" src="assets/works-linha.svg" alt="">
 
-  <a class="abs projeto dir fade-in-element" style="top:1024px" href="work-vizao.html">
+  <a class="abs projeto dir fade-in-element" style="top:262px" href="work-vizao.html">
     <span class="imagem"><img class="capa-pc" src="assets/work/vizao-g.webp" srcset="assets/work/vizao-900.webp 900w, assets/work/vizao-g.webp 1528w" sizes="44vw" alt="Capa da revista Vizão sobre a grama" loading="lazy" decoding="async"><img class="capa-celular" src="assets/works-celular/02-vizao-g.webp" alt="" loading="lazy" decoding="async"></span>
     <h2>Vizão</h2>
     <span class="area">Editorial</span>
@@ -199,7 +203,7 @@
   </a>
   <img decoding="async" class="abs divisa" style="top:1564px" src="assets/works-linha.svg" alt="">
 
-  <a class="abs projeto esq fade-in-element" style="top:1892px" href="work-gorducha.html">
+  <a class="abs projeto esq fade-in-element" style="top:1172px" href="work-gorducha.html">
     <span class="imagem"><img class="capa-pc" src="assets/work/gorducha.webp" srcset="assets/work/gorducha-900.webp 900w, assets/work/gorducha.webp 1298w" sizes="44vw" alt="Cartão com o nome Gorducha sobre sorvete rosa" loading="lazy" decoding="async"><img class="capa-celular" src="assets/works-celular/03-gorducha-g.webp" alt="" loading="lazy" decoding="async"></span>
     <h2>Gorducha</h2>
     <span class="area">Tipografia</span>
@@ -207,7 +211,7 @@
   </a>
   <img decoding="async" class="abs divisa" style="top:1997px" src="assets/works-linha.svg" alt="">
 
-  <a class="abs projeto dir fade-in-element" style="top:2052px" href="work-dengo.html">
+  <a class="abs projeto dir fade-in-element" style="top:1334px" href="work-dengo.html">
     <span class="imagem"><img class="capa-pc" src="assets/work/dengo-g.webp" srcset="assets/work/dengo-900.webp 900w, assets/work/dengo-g.webp 1600w" sizes="44vw" alt="Embalagens de chocolate Dengo com estampas coloridas" loading="lazy" decoding="async"><img class="capa-celular" src="assets/works-celular/04-dengo.webp" alt="" loading="lazy" decoding="async"></span>
     <h2>Dengo</h2>
     <span class="area">Estampas</span>
@@ -215,7 +219,7 @@
   </a>
   <img decoding="async" class="abs divisa" style="top:2430px" src="assets/works-linha.svg" alt="">
 
-  <a class="abs projeto esq fade-in-element" style="top:2941px" href="work-a-substancia.html">
+  <a class="abs projeto esq fade-in-element" style="top:2264px" href="work-a-substancia.html">
     <span class="imagem"><video class="capa-pc" src="assets/work/substancia-g.mp4" poster="assets/work/substancia-g.webp" muted loop playsinline preload="none" aria-label="Animação: olhos coloridos da abertura de A Substância"></video><video class="capa-celular" src="assets/works-celular/05-substancia-g.mp4" poster="assets/works-celular/05-substancia-g.webp" muted loop playsinline preload="none" aria-hidden="true"></video></span>
     <h2>A Substância</h2>
     <span class="area">Motion Design</span>
@@ -223,7 +227,7 @@
   </a>
   <img decoding="async" class="abs divisa" style="top:2863px" src="assets/works-linha.svg" alt="">
 
-  <a class="abs projeto dir fade-in-element" style="top:3080px" href="work-nsg.html">
+  <a class="abs projeto dir fade-in-element" style="top:2406px" href="work-nsg.html">
     <span class="imagem"><img class="capa-pc" src="assets/work/nsg-g.webp" srcset="assets/work/nsg-900.webp 900w, assets/work/nsg-g.webp 1600w" sizes="44vw" alt="Logo da NSG sobre fundo verde-escuro" loading="lazy" decoding="async"><img class="capa-celular" src="assets/works-celular/06-nsg-g.webp" alt="" loading="lazy" decoding="async"></span>
     <h2>NSG</h2>
     <span class="area">Identidade Visual</span>
@@ -231,7 +235,7 @@
   </a>
   <img decoding="async" class="abs divisa" style="top:3296px" src="assets/works-linha.svg" alt="">
 
-  <a class="abs projeto esq fade-in-element" style="top:3969px" href="work-lord-ruthven.html">
+  <a class="abs projeto esq fade-in-element" style="top:3334px" href="work-lord-ruthven.html">
     <span class="imagem"><img class="capa-pc" src="assets/work/lord-g.webp" srcset="assets/work/lord-900.webp 900w, assets/work/lord-g.webp 1600w" sizes="44vw" alt="Colagem do Lord Ruthven com a frase Edward não é vampiro" loading="lazy" decoding="async"><img class="capa-celular" src="assets/works-celular/07-lord-g.webp" alt="" loading="lazy" decoding="async"></span>
     <h2 class="duas">Lord Ruthven</h2>
     <span class="area">Experimentação</span>
@@ -239,7 +243,7 @@
   </a>
   <img decoding="async" class="abs divisa" style="top:3729px" src="assets/works-linha.svg" alt="">
 
-  <a class="abs projeto dir fade-in-element" style="top:4108px" href="work-recorte.html">
+  <a class="abs projeto dir fade-in-element" style="top:3478px" href="work-recorte.html">
     <span class="imagem"><img class="capa-pc" src="assets/work/recorte-g.webp" srcset="assets/work/recorte-900.webp 900w, assets/work/recorte-g.webp 1600w" sizes="44vw" alt="Páginas abertas do livreto da Revista Recorte" loading="lazy" decoding="async"><img class="capa-celular" src="assets/works-celular/08-recorte-g.webp" alt="" loading="lazy" decoding="async"></span>
     <h2 class="duas">Recorte Livreto</h2>
     <span class="area">Editorial</span>
@@ -248,7 +252,7 @@
   <img decoding="async" class="abs divisa" style="top:4162px" src="assets/works-linha.svg" alt="">
 
 
-  <a class="abs projeto dir fade-in-element" style="top:5136px" href="work-fosforo.html">
+  <a class="abs projeto dir fade-in-element" style="top:4550px" href="work-fosforo.html">
     <span class="imagem"><img class="capa-pc" src="assets/work/fosforo-g.webp" alt="Caixa dos fósforos Paraná" loading="lazy" decoding="async"><video class="capa-celular" src="assets/works-celular/10-fosforo-g.mp4" poster="assets/works-celular/10-fosforo-g.webp" muted loop playsinline preload="none" aria-hidden="true"></video></span>
     <h2>Fósforo</h2>
     <span class="area">Embalagem</span>
@@ -256,7 +260,7 @@
   </a>
   <img decoding="async" class="abs divisa" style="top:5028px" src="assets/works-linha.svg" alt="">
 
-  <a class="abs projeto esq fade-in-element" style="top:4997px" href="work-cartaz-granado.html">
+  <a class="abs projeto esq fade-in-element" style="top:4404px" href="work-cartaz-granado.html">
     <span class="imagem"><img class="capa-pc" src="assets/work/granado-g.webp" srcset="assets/work/granado-900.webp 900w, assets/work/granado-g.webp 1600w" sizes="44vw" alt="Cartaz da Granado ao ar livre, entre frutas e plantas" loading="lazy" decoding="async"><img class="capa-celular" src="assets/works-celular/11-granado.webp" alt="" loading="lazy" decoding="async"></span>
     <h2 class="duas">Cartaz Granado</h2>
     <span class="area">Cartaz</span>
