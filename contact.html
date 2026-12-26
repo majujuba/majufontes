@@ -22,10 +22,12 @@
 <style>
   :root {
     --roxo: #3F3166;
+    --tinta: #3F3264;       /* roxo dos textos no Figma "Contact — mix" */
+    --lilas: #7562AA;
+    --vinho: #5F0C0C;
     --cinza: #D8D8D8;
     --branco: #FFFFFF;
-    --fundo: #55417C;       /* fundo da página (roxo no Figma novo; antes era vinho) */
-    --campo: #B2C3D8;
+    --fundo: #D8D8D8;
     --seasons: "the-seasons", "The Seasons", serif;
     --cambria: Cambria, Caladea, Georgia, serif;
     --pixel: "Pixelify Sans", monospace;
@@ -35,118 +37,84 @@
   body { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
   a { color: inherit; text-decoration: none; }
 
-  /* Figma: /contact · Desktop 1490 × 2148 — conteúdo centralizado, fundos de borda a borda */
-  .frame { position: relative; width: 100%; height: 2148px; overflow: hidden; overflow: clip; background: var(--fundo); }
-  .page { position: absolute; top: 0; left: 50%; margin-left: -745px; width: 1490px; height: 2148px; }
+  /* Figma: "Contact — mix" (271:63) · Desktop 1490 × 1303 — conteúdo centralizado, fundos de borda a borda */
+  .frame { position: relative; width: 100%; height: 1303px; overflow: hidden; overflow: clip; background: var(--fundo); }
+  .page { position: absolute; top: 0; left: 50%; margin-left: -745px; width: 1490px; height: 1303px; }
   .abs { position: absolute; }
-  .decor { pointer-events: none; }
 
-  /* ── topo: vinho que vira roxo (home p01: 1492 × 647 a partir de y 42) + flor azul com pixels ── */
-  .topo-bg { left: -3000px; right: -3000px; top: 0; height: 689px;
-    background: linear-gradient(180deg, #5E0B0B 42px, #55417C 689px); }
-  /* flores animadas (assets/desenho-azul-contato.html: a linha azul ondulando + os pixels piscando, com os pixels
-     lidos da imagem do Figma do contact). No Figma a flor está espelhada: aqui o iframe é virado com scaleX(-1).
-     O desenho ocupa x 90,2–969 / y 53,8–491,4 do viewBox 920 × 485; a caixa do Figma (1315 × 647 em 639, 61)
-     dá a escala 1,4964 × 1,4785 (o SVG estica sem manter a proporção, como a imagem do Figma) */
-  .flor { border: 0; background: transparent; pointer-events: none; transform: scaleX(-1); }
-  .flor-topo { left: 607.6px; top: 25.8px; width: 1376.7px; height: 717.1px; }
-  /* embaixo a mesma flor, 0,78 do tamanho, recortada numa caixa de 813 × 251 (como a imagem do Figma) */
-  .flor-baixo-caixa { left: -2px; top: 1721px; width: 813px; height: 251px; overflow: hidden; pointer-events: none; }
-  .flor-baixo { position: absolute; left: -238.6px; top: -27.5px; width: 1073.8px; height: 559.3px; }
-  .titulo { left: 52px; top: 254px; font: 700 176px/130px var(--seasons);   /* mesmo tamanho do "projetos works" (pedido dela); mesmo centro vertical do Figma */ color: var(--cinza); white-space: nowrap; }
-  .titulo em { display: block; font-style: italic; }
+  /* ── bora conversar? ── */
+  .titulo { left: 72px; top: 164px; font: 700 104px/80px var(--seasons); color: var(--tinta); white-space: nowrap; }
+  .titulo span { display: block; line-height: 107px; }
+  .convite { left: 72px; top: 409px; width: 354px; font: 400 18px/21px var(--cambria); color: var(--tinta); }
+  .linha { left: 72px; top: 580px; width: 1346px; height: 1px; background: linear-gradient(90deg, #3F3264 0%, #7F65CA 100%); }
 
-  /* ── que tal nos conectarmos? + ingressos ── */
-  /* linha do Figma ("divisória"): lá está em y 801, atravessando o título e os ingressos; aqui fica logo acima deles */
-  .linha { left: 72px; top: 735px; width: 1346px; height: 1px; background: linear-gradient(90deg, #84A9D9 0%, #465A73 100%); }
-  .chamada { color: var(--cinza); }
-  .chamada h2 { font: 700 58px/50px var(--cambria); }
-  .chamada p { font: 400 24px/28px var(--cambria); }
-  .conectar    { left: 80px; top: 777px; width: 420px; }
-  .conectar p  { margin-top: 32px; width: 345px; }
-  .criar       { left: 80px; top: 1485px; width: 520px; }
-  .criar h2    { font-size: 54px; line-height: 44px; }
-  .criar p     { margin-top: 29px; width: 408px; }
-
-  /* ingressos: imagens exportadas do Figma (já inclinadas); o clique vale só onde o ingresso aparece
-     (o script lê a transparência de cada imagem), e o de cima na pilha ganha */
-  /* z-index 0: a pilha dos ingressos fica "presa" aqui dentro, e o formulário (que vem depois) os cobre embaixo */
-  /* os ingressos são cortados aqui mesmo, 1px abaixo do topo do campo "nome" (que fica por cima): assim não aparece
-     nenhuma fresta do fundo entre eles e o formulário. Só o corte de baixo; dos lados e em cima eles podem sair */
-  .ingressos { left: 0; top: 0; width: 1490px; height: 1441px; pointer-events: none; z-index: 0;
-    clip-path: inset(-1000px -3000px 0 -3000px); }
-  .ingresso { position: absolute; display: block; outline: none; }
-  /* passar o mouse: o mesmo tilt 3D dos cards da home — o ponto do ingresso sob o cursor vem para a frente
-     (até 6°), girando em torno do centro; ao sair, volta devagar */
-  .ingresso img { display: block; width: 100%; height: 100%; pointer-events: none; -webkit-user-drag: none;
-    --rx: 0deg; --ry: 0deg; transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
-    transition: transform .4s ease, translate .5s ease; }
-  /* no computador, com o mouse em cima, o ingresso também levanta um pouco (pedido dela) */
-  html:not(.celular) .ingresso.ativo img { translate: 0 -24px; }
-  .ingresso.email    { left: 571px; top: 804.5px; width: 481px; height: 726px; z-index: 3; }
-  .ingresso.behance  { left: 767px; top: 768px;   width: 452.5px; height: 721px; z-index: 2; }
-  .ingresso.linkedin { left: 936px; top: 775px;   width: 502px; height: 745px; z-index: 1; }
-  /* passar o mouse (ou focar pelo teclado): o ingresso sobe um pouquinho, como se fosse puxado */
-  .ingresso:focus-visible img { --rx: -4deg; --ry: -4deg; }   /* pelo teclado (Tab): inclina um pouco */
-  /* entrada como um baralho sendo distribuído: cada ingresso vem da direita (translateX) aparecendo aos poucos
-     (fade-in), em cascata (animation-delay) — o de baixo da pilha primeiro, o de cima por último —, cada um com
-     um ângulo e um deslocamento um pouco diferentes; passa um tiquinho do lugar e assenta onde está no Figma.
-     "both" = fica invisível antes de começar e permanece visível no fim (forwards) */
+  /* ── cartões: e-mail, LinkedIn e Behance (alinhados à direita, cada um com uma largura; cantos de pixel de 8px) ── */
+  .cartoes { left: 0; top: 0; width: 1490px; height: 0; }
+  .cartao { position: absolute; right: 72px; height: 96px; display: block; outline: none; }
+  .cartao .corpo { position: absolute; inset: 0; display: block; background: var(--cor); color: var(--texto);
+    --rx: 0deg; --ry: 0deg; transform: none;   /* o 3D só entra com o mouse em cima: parado, deixava o texto borrado */
+    transition: transform .4s ease, translate .5s ease;
+    clip-path: polygon(8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px),
+      calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px), 0 8px, 8px 8px); }
+  .cartao small { position: absolute; left: 28px; top: 20px; font: 400 20px/24px var(--pixel); color: var(--rotulo); white-space: nowrap; }
+  .cartao b { position: absolute; left: 28px; top: 49px; font: 700 24px/31px var(--seasons); white-space: nowrap; }
+  .cartao i { position: absolute; right: 32px; top: 50px; font: 400 24px/28px var(--cambria); color: var(--seta); transition: transform .4s ease; }
+  .cartao.email    { top: 160px; width: 637px; --cor: #3F3264; --rotulo: #83A6D8; --texto: #D8D8D8; --seta: #D8D8D8; }
+  .cartao.linkedin { top: 276px; width: 605px; --cor: #B4C6DC; --rotulo: #3F3264; --texto: #5F0C0C; --seta: #3F3264; }
+  .cartao.behance  { top: 392px; width: 625px; --cor: #83A6D8; --rotulo: #5F0C0C; --texto: #3F3264; --seta: #3F3264; }
+  /* passar o mouse (as animações que eram dos ingressos): o cartão levanta e inclina em 3D sob o cursor; a seta anda um pouco */
+  html:not(.celular) .cartao:hover .corpo { translate: 0 -8px; transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)); }
+  .cartao:hover i, .cartao:focus-visible i { transform: translate(4px, -4px); }
+  .cartao:focus-visible .corpo { translate: 0 -8px; }
+  /* entrada como um baralho sendo distribuído: cada cartão vem da direita, em cascata, e assenta no lugar */
   @keyframes distribui {
     0%   { opacity: 0; transform: translate(var(--de-x), var(--de-y)) rotate(var(--giro-ini)); }
     40%  { opacity: 1; }
     72%  { opacity: 1; transform: translate(var(--passa-x), 0) rotate(var(--giro-meio)); }
     100% { opacity: 1; transform: none; }
   }
-  .js .ingresso { opacity: 0; }
-  .js .ingressos.chegou .ingresso { animation: distribui 1.25s cubic-bezier(.22,.9,.3,1) var(--atraso) both; }
-  /* ordem pedida por ela: primeiro o azul (e-mail), depois o azul-claro (Behance), por último o roxo (LinkedIn);
-     a pilha continua a do Figma (e-mail por cima) */
-  .ingresso.email    { --atraso: 0s;   --de-x: 800px; --de-y: -12px; --giro-ini: 13deg;  --passa-x: -18px; --giro-meio: -1.5deg; }
-  .ingresso.behance  { --atraso: .26s; --de-x: 720px; --de-y: 18px;  --giro-ini: -11deg; --passa-x: -22px; --giro-meio: 1.8deg; }
-  .ingresso.linkedin { --atraso: .52s; --de-x: 640px; --de-y: -26px; --giro-ini: 15deg;  --passa-x: -14px; --giro-meio: -2.4deg; }
-  @media (prefers-reduced-motion: reduce) { .js .ingresso { opacity: 1; } .js .ingressos.chegou .ingresso { animation: none; } }
+  .js .cartao { opacity: 0; }
+  .js .cartoes.chegou .cartao { animation: distribui 1.25s cubic-bezier(.22,.9,.3,1) var(--atraso) both; }
+  .cartao.email    { --atraso: 0s;   --de-x: 800px; --de-y: -12px; --giro-ini: 7deg;  --passa-x: -18px; --giro-meio: -.8deg; }
+  .cartao.linkedin { --atraso: .2s;  --de-x: 720px; --de-y: 18px;  --giro-ini: -6deg; --passa-x: -22px; --giro-meio: .9deg; }
+  .cartao.behance  { --atraso: .4s;  --de-x: 640px; --de-y: -20px; --giro-ini: 8deg;  --passa-x: -14px; --giro-meio: -1.1deg; }
+  @media (prefers-reduced-motion: reduce) { .js .cartao { opacity: 1; } .js .cartoes.chegou .cartao { animation: none; } }
 
-  /* ── vamos criar juntos! (formulário) — fica por cima da parte de baixo dos ingressos, como no Figma ── */
-  .form-sec { left: -3000px; right: -3000px; top: 1442px; height: 523px; background: var(--fundo); }
-  .form-contato { left: 672px; top: 1440px; width: 749px; height: 447px; }
-  /* o formulário só aparece (fade), sem subir: subindo, abria uma faixa do fundo entre os ingressos e o campo "nome" */
-  .js .form-contato.fade-in-element { transform: none; }
-
-  /* botão com "cantos de pixel": quadradinhos na cor do fundo em cada canto */
-  .botao-pixel { display: flex; align-items: center; justify-content: center; background: var(--cinza);
-    color: var(--roxo); font: 500 32px/28px var(--pixel); letter-spacing: -0.32px; border: 0; outline: none; cursor: pointer;
-    --canto: var(--fundo); }
-  .botao-pixel::before, .botao-pixel::after, .botao-pixel > .c1, .botao-pixel > .c2 {
-    content: ""; position: absolute; width: 8px; height: 8px; margin: -1px; background: var(--canto); }
-  .botao-pixel::before { left: 0; top: 0; }
-  .botao-pixel::after  { right: 0; top: 0; }
-  .botao-pixel > .c1   { left: 0; bottom: 0; }
-  .botao-pixel > .c2   { right: 0; bottom: 0; }
-  .campo { position: absolute; left: 0; width: 749px; background: var(--campo); --canto: var(--fundo);
-    transition: background-color .4s ease; }
-  .campo input, .campo textarea { width: 100%; height: 100%; border: 0; background: transparent; outline: none; resize: none;
-    padding: 12px 19px; color: var(--roxo); font: 400 24px/28px var(--cambria); }
-  .campo input::placeholder, .campo textarea::placeholder { color: var(--roxo); opacity: .5; transition: opacity .4s ease; }
-  /* interação: ao passar o mouse e ao selecionar, o campo fica #799FD3; selecionado, o texto de exemplo esmaece */
-  .campo:hover, .campo:focus-within { background: #799FD3; }
-  .campo:focus-within input::placeholder, .campo:focus-within textarea::placeholder { opacity: .25; }
-  .campo::before, .campo::after, .campo > .c1, .campo > .c2 {
-    content: ""; position: absolute; width: 7px; height: 7px; background: var(--canto); z-index: 1; pointer-events: none; }
-  .campo::before { left: 0; top: 0; }  .campo::after { right: 0; top: 0; }
-  .campo > .c1 { left: 0; bottom: 0; } .campo > .c2 { right: 0; bottom: 0; }
-  .campo.nome  { top: 0;   height: 52px; }
-  .campo.email { top: 79px; height: 52px; }
-  .campo.msg   { top: 158px; height: 210px; }
-  .enviar { position: absolute; left: 229px; top: 395px; width: 291px; height: 52px; font-size: 32px; }
-  /* botões com cantos de pixel: ao passar o mouse o botão cresce um pouco; o texto não muda de cor */
-  .botao-pixel, .js .botao-pixel.fade-in-element.visivel { transition: color .9s ease, transform .9s ease; }
-  .botao-pixel:hover, .js .botao-pixel.fade-in-element.visivel:hover { transform: scale(1.04); transition: color .4s ease, transform .4s ease; }
-  .botao-pixel:active, .js .botao-pixel.fade-in-element.visivel:active { transform: scale(.98); transition-duration: .1s; }
-  /* "enviando…" / "enviado!": o botão fica parado, sem reagir ao mouse */
-  .botao-pixel:disabled { cursor: default; color: var(--roxo); transform: none; }
-  .aviso-envio { position: absolute; left: 0; right: 0; top: 460px; text-align: center; font: 400 18px/1.2 var(--cambria); color: var(--cinza); }
+  /* ── formulário: rótulo em pixel, texto e uma linha embaixo ── */
+  .form-contato { left: 83px; top: 676px; width: 637px; height: 316px; color: var(--tinta); }
+  .campo { position: absolute; display: block; }
+  .campo span { position: absolute; left: 0; top: 0; font: 700 14px/17px var(--pixel); text-transform: uppercase; }
+  .campo input, .campo textarea { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; border: 0; border-radius: 0; background: transparent;
+    outline: none; resize: none; color: var(--tinta); font: 400 18px/21px var(--cambria); border-bottom: 1px solid var(--tinta);
+    transition: border-color .4s ease, box-shadow .4s ease; -webkit-appearance: none; appearance: none; }
+  .campo input { height: 42px; padding: 0 0 5px; }
+  .campo textarea { height: 101px; padding: 10px 0 5px; }
+  .campo ::placeholder { color: var(--lilas); opacity: 1; transition: opacity .4s ease; }
+  /* interação: a linha clareia ao passar o mouse e engrossa no campo selecionado; o texto de exemplo esmaece */
+  .campo:hover input, .campo:hover textarea { border-color: var(--lilas); }
+  .campo input:focus, .campo textarea:focus { border-color: var(--lilas); box-shadow: 0 1px 0 var(--lilas); }
+  .campo :focus::placeholder { opacity: .4; }
+  .campo.nome  { left: 0;       top: 0;     width: 298.5px; height: 69px; }
+  .campo.email { left: 338.5px; top: 0;     width: 298.5px; height: 69px; }
+  .campo.msg   { left: 0;       top: 110px; width: 637px;   height: 127px; }
+  .enviar { position: absolute; left: 0; top: 282px; width: 120px; height: 34px; }
+  .aviso-envio { position: absolute; left: 138px; right: 0; top: 282px; min-height: 34px; display: flex; align-items: center;
+    font: 400 18px/21px var(--cambria); color: var(--tinta); }
   .aviso-envio a { text-decoration: underline; }
+
+  /* botão com "cantos de pixel" (5px) */
+  .botao-pixel { background: var(--roxo); color: var(--cinza); font: 500 20px/28px var(--pixel); letter-spacing: -0.2px; white-space: nowrap;
+    border: 0; outline: none; cursor: pointer; transition: transform .9s ease;
+    clip-path: polygon(5px 0, calc(100% - 5px) 0, calc(100% - 5px) 5px, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) calc(100% - 5px),
+      calc(100% - 5px) 100%, 5px 100%, 5px calc(100% - 5px), 0 calc(100% - 5px), 0 5px, 5px 5px); }
+  .botao-pixel:hover, .botao-pixel:focus-visible { transform: scale(1.04); transition: transform .4s ease; }
+  .botao-pixel:active { transform: scale(.98); transition-duration: .1s; }
+  /* "enviando…" / "enviado!": o botão fica parado, sem reagir ao mouse */
+  .botao-pixel:disabled { cursor: default; color: var(--cinza); transform: none; }
+
+  /* flor vermelha, a mesma do fim da work (assets/desenho-vermelho-works.html), 0,813 do tamanho:
+     no Figma "desenho roxo" 1289 × 661 em 490, 833; entra por trás do rodapé */
+  .flor-fim { left: 594.6px; top: 859.8px; width: 1081.1px; height: 608.8px; border: 0; background: transparent; pointer-events: none; }
 
   /* ── header (como a home: roxa com links em cinza-claro) ── */
   .header { position: fixed; left: 0; right: 0; top: 0; height: 42px; z-index: 10; background: var(--roxo); }
@@ -161,7 +129,7 @@
   .header .nav:hover { color: #84A9D9; transform: scale(1.08); transition: color .4s ease, transform .4s ease; }
 
   /* ── rodapé (igual às outras páginas) ── */
-  .rodape { left: 0; right: 0; top: 1965px; height: 183px; z-index: 2; }
+  .rodape { left: 0; right: 0; top: 1120px; height: 183px; z-index: 2; }
   .rodape::before { content: ""; position: absolute; top: 0; bottom: 0; left: -3000px; right: -3000px; background: var(--roxo); z-index: -1; }
   .rodape .contato { left: 60px; top: 46px; width: 365px; color: var(--branco); }
   .rodape .contato small { display: block; font: 400 20px/23px var(--cambria); }
@@ -185,52 +153,30 @@
     .js .fade-in-element { opacity: 1; transform: none; transition: none; }
   }
   /* ══════════ VERSÃO CELULAR (só com html.celular — ver assets/celular.js; o desktop acima não muda) ══════════
-     pensada para a tela em pé: topo com a flor e "contato / contact" (como a work), a chamada, os três ingressos
-     em leque ocupando a largura (tocar abre o link; continuam chegando como um baralho), o formulário em coluna
-     e a flor de baixo antes do rodapé. Medidas em vw (tela de 375 = 100vw) */
+     o "Contact — mix" em coluna: título, convite, os três cartões na largura da tela, a linha e o formulário.
+     Medidas em vw (tela de 375 = 100vw) */
   html.celular .frame { height: auto; }
   html.celular .page { position: relative; left: 0; margin: 0; width: 100%; height: auto; display: flex; flex-direction: column;
-    padding-top: 138vw; }
-  html.celular .topo-bg { left: 0; right: 0; height: 170vw; background: linear-gradient(180deg, #5E0B0B 12vw, #55417C 170vw); }
-  /* flor do mesmo tamanho da do topo da work no celular (293vw de largura, pedido dela), espelhada como no computador:
-     a caixa é a da work refletida no meio da tela, então a flor cresce para a esquerda */
-  html.celular .flor-topo { left: -158.8vw; top: -65.44vw; width: 293.15vw; height: 152.7vw; }
-  html.celular .titulo { left: 6.4vw; top: 90.24vw; font-size: 21.87vw; line-height: 16.16vw; z-index: 1; }   /* como o "projetos works" */
+    padding-top: calc(52px + 13vw); }
+  html.celular .titulo { position: relative; left: auto; top: auto; margin: 0 7vw; font-size: 17vw; line-height: 14vw; }
+  html.celular .titulo span { line-height: 16vw; }
+  html.celular .convite { position: relative; left: auto; top: auto; width: auto; margin: 7vw 7vw 0; font-size: 4.8vw; line-height: 6.2vw; }
+  html.celular .cartoes { position: relative; width: auto; height: auto; margin: 11vw 7vw 0; display: flex; flex-direction: column; gap: 4vw; }
+  html.celular .cartao { position: relative; right: auto; top: auto; width: auto; height: 23vw; }
+  html.celular .cartao.linkedin { margin-left: 5vw; }
+  html.celular .cartao.behance { margin-left: 2vw; }
+  html.celular .cartao small { left: 5vw; top: 4.6vw; font-size: 4.6vw; line-height: 5.4vw; }
+  html.celular .cartao b { left: 5vw; top: 11.2vw; font-size: 5.3vw; line-height: 7vw; }
+  html.celular .cartao i { right: 5vw; top: 11.4vw; font-size: 5.6vw; line-height: 6.4vw; }
+  html.celular .linha { position: relative; left: auto; top: auto; width: auto; margin: 13vw 7vw 0; }
 
-  /* chamada "que tal nos conectarmos?" */
-  html.celular .linha { display: none; }
-  html.celular .chamada { position: relative; left: auto; top: auto; width: auto; margin: 0 7vw; z-index: 1; }
-  html.celular .chamada h2 { font-size: 9.6vw; line-height: 10.4vw; }
-  html.celular .chamada p { width: auto; margin-top: 4.5vw; font-size: 4.8vw; line-height: 6.2vw; }
-  html.celular .chamada.criar { margin-top: 16vw; }
-
-  /* ingressos: o mesmo leque do computador (caixa 867 × 762 a partir do e-mail / Behance), na largura da tela.
-     Inteiros (no computador a parte de baixo fica atrás do formulário); o toque vale só onde o ingresso aparece */
-  html.celular .ingressos { position: relative; left: auto; top: auto; width: auto; height: auto; margin: 9vw 5vw 0 3vw;
-    aspect-ratio: 867 / 762; clip-path: none; }
-  html.celular .ingresso.email    { left: 0;       top: 4.79%; width: 55.48%; height: 95.28%; }
-  html.celular .ingresso.behance  { left: 22.61%;  top: 0;     width: 52.19%; height: 94.62%; }
-  html.celular .ingresso.linkedin { left: 42.10%;  top: 0.92%; width: 57.90%; height: 97.77%; }
-
-  /* formulário em coluna: campos na largura toda, letra de 18px (com menos de 16px o iPhone dá zoom ao tocar no campo) */
-  html.celular .form-sec { display: none; }
-  html.celular .form-contato { position: relative; left: auto; top: auto; width: auto; height: auto; margin: 7vw 7vw 0; }
-  html.celular .campo { display: block; position: relative; top: auto; width: auto; margin-bottom: 3.5vw;   /* <label>: sem o absolute, viraria elemento de linha */
-    clip-path: polygon(0 7px, 7px 7px, 7px 0, calc(100% - 7px) 0, calc(100% - 7px) 7px, 100% 7px, 100% calc(100% - 7px),
-      calc(100% - 7px) calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 7px calc(100% - 7px), 0 calc(100% - 7px)); }
-  html.celular .campo.msg { height: 180px; }
-  html.celular .campo input, html.celular .campo textarea { padding: 12px 16px; font-size: 18px; line-height: 24px; }
-  html.celular .campo::before, html.celular .campo::after, html.celular .campo > .c1, html.celular .campo > .c2,
-  html.celular .enviar::before, html.celular .enviar::after, html.celular .enviar > .c1, html.celular .enviar > .c2 { display: none; }
-  html.celular .enviar { position: relative; left: auto; top: auto; width: 70%; height: 54px; margin: 3vw auto 0; font-size: 26px;
-    clip-path: polygon(0 7px, 7px 7px, 7px 0, calc(100% - 7px) 0, calc(100% - 7px) 7px, 100% 7px, 100% calc(100% - 7px),
-      calc(100% - 7px) calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 7px calc(100% - 7px), 0 calc(100% - 7px)); }
-  html.celular .botao-pixel:hover, html.celular.js .botao-pixel.fade-in-element.visivel:hover { transform: none; }   /* sem "hover" preso no toque */
-  html.celular .aviso-envio { position: static; margin-top: 4vw; font-size: 16px; }
-
-  html.celular .flor-baixo-caixa { display: none; }   /* sem a flor de baixo no celular (pedido dela) */
-  html.celular .form-contato { margin-bottom: 14vw; }
-  html.celular .rodape { order: 2; }
+  /* letra de 18px nos campos (com menos de 16px o iPhone dá zoom ao tocar) */
+  html.celular .form-contato { position: relative; left: auto; top: auto; width: auto; height: auto; margin: 13vw 7vw 15vw; }
+  html.celular .campo { position: relative; left: auto; top: auto; width: auto; margin-bottom: 34px; }
+  html.celular .enviar { position: relative; top: auto; width: 150px; height: 44px; font-size: 24px; }
+  html.celular .botao-pixel:hover { transform: none; }   /* sem "hover" preso no toque */
+  html.celular .aviso-envio { position: static; min-height: 0; margin-top: 16px; }
+  html.celular .flor-fim { display: none; }   /* sem a flor de baixo no celular (pedido dela) */
 </style>
 <script>
   document.documentElement.classList.add('js');
@@ -247,39 +193,27 @@
 
 <div class="frame"><main class="page">
 
-  <!-- topo -->
-  <div class="abs topo-bg"></div>
-  <div class="abs fade-in-element" style="--atraso:.3s; left:0; top:0; width:0; height:0"><iframe class="abs flor flor-topo" src="assets/desenho-azul-contato.html" title="flor e pixels — azul" scrolling="no" tabindex="-1" aria-hidden="true"></iframe></div>
-  <script>/* celular: a flor com os pixels da flor da work (nesta parte da flor, a do contact quase não tem pixels) */
-    if (document.documentElement.classList.contains('celular')) document.querySelector('.flor-topo').src = 'assets/desenho-azul-contato-celular.html';</script>
-  <h1 class="abs titulo fade-in-element" style="--atraso:.2s">contato<em>contact</em></h1>
+  <!-- bora conversar? -->
+  <h1 class="abs titulo fade-in-element" style="--atraso:.2s"><span>bora</span>conversar?</h1>
+  <p class="abs convite fade-in-element" style="--atraso:.4s">Escolha seu ingresso e descubra por onde começar: tem trabalho, tem um pouco de mim e até um jeito de entrar em contato :)</p>
 
-  <!-- que tal nos conectarmos? -->
-  <div class="abs linha fade-in-element"></div>
-  <section class="abs chamada conectar fade-in-element">
-    <h2>Que tal nos<br>conectarmos?</h2>
-    <p>Escolha seu ingresso e descubra por onde começar: tem trabalho, tem um pouco de mim e até um jeito de entrar em contato :)</p>
-  </section>
-
-  <!-- ingressos: roxo → LinkedIn, azul-claro → Behance, azul → e-mail -->
-  <div class="abs ingressos" id="ingressos">
-    <a class="ingresso linkedin" href="https://www.linkedin.com/in/maria-j%C3%BAlia-fontes-leite/" target="_blank" rel="noopener" aria-label="LinkedIn"><img decoding="async" src="assets/contato/ingresso-linkedin.webp" alt="Ingresso roxo do LinkedIn" draggable="false"></a>
-    <a class="ingresso behance" href="https://www.behance.net/majufontes" target="_blank" rel="noopener" aria-label="Behance"><img decoding="async" src="assets/contato/ingresso-behance.webp" alt="Ingresso azul-claro do Behance" draggable="false"></a>
-    <a class="ingresso email" href="mailto:mariafontesju@gmail.com" aria-label="mandar um e-mail para mariafontesju@gmail.com"><img decoding="async" src="assets/contato/ingresso-email.webp" alt="Ingresso azul do e-mail" draggable="false"></a>
+  <!-- cartões: e-mail, LinkedIn, Behance -->
+  <div class="abs cartoes" id="cartoes">
+    <a class="cartao email" href="mailto:mariafontesju@gmail.com" data-cursor-bg="dark"><span class="corpo"><small>e-mail</small><b>mariafontesju@gmail.com</b><i aria-hidden="true">&#8599;&#65038;</i></span></a>
+    <a class="cartao linkedin" href="https://www.linkedin.com/in/maria-j%C3%BAlia-fontes-leite/" target="_blank" rel="noopener"><span class="corpo"><small>linkedIn</small><b>maria júlia fontes leite</b><i aria-hidden="true">&#8599;&#65038;</i></span></a>
+    <a class="cartao behance" href="https://www.behance.net/majufontes" target="_blank" rel="noopener"><span class="corpo"><small>behance</small><b>majufontes</b><i aria-hidden="true">&#8599;&#65038;</i></span></a>
   </div>
+  <div class="abs linha fade-in-element"></div>
 
-  <!-- vamos criar juntos! -->
-  <div class="abs form-sec"></div>
-  <div class="abs flor-baixo-caixa fade-in-element"><iframe class="flor flor-baixo" src="assets/desenho-azul-contato.html" title="flor e pixels — azul" scrolling="no" tabindex="-1" aria-hidden="true" loading="lazy"></iframe></div>
-  <section class="abs chamada criar fade-in-element">
-    <h2>Vamos criar juntos!</h2>
-    <p>Estou animada para começar a materializar as suas ideias!<br>Preencha o formulário ao lado para entrarmos em contato ;)</p>
-  </section>
-  <form class="abs form-contato fade-in-element" style="--atraso:.15s" id="form-contato" novalidate>
-    <label class="campo nome"><input name="nome" type="text" placeholder="nome e sobrenome" autocomplete="name" required aria-label="nome e sobrenome"><span class="c1"></span><span class="c2"></span></label>
-    <label class="campo email"><input name="email" type="email" placeholder="e-mail favorito" autocomplete="email" required aria-label="e-mail favorito"><span class="c1"></span><span class="c2"></span></label>
-    <label class="campo msg"><textarea name="mensagem" placeholder="sobre o que iremos criar?" required aria-label="sobre o que iremos criar?"></textarea><span class="c1"></span><span class="c2"></span></label>
-    <button class="botao-pixel enviar" type="submit">enviar!<span class="c1"></span><span class="c2"></span></button>
+  <!-- flor do fim da página (fica por trás do rodapé) -->
+  <iframe class="abs flor-fim" id="flor-fim" src="assets/desenho-vermelho-works.html?sem-desenho" title="flor e pixels — vermelho" scrolling="no" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+
+  <!-- formulário -->
+  <form class="abs form-contato fade-in-element" style="--atraso:.15s" id="form-contato" aria-label="mande a sua ideia" novalidate>
+    <label class="campo nome"><span>nome</span><input name="nome" type="text" placeholder="como posso te chamar?" autocomplete="name" required></label>
+    <label class="campo email"><span>e-mail</span><input name="email" type="email" placeholder="seu email favorito" autocomplete="email" required></label>
+    <label class="campo msg"><span>sua ideia</span><textarea name="mensagem" placeholder="sobre o que iremos criar?" required></textarea></label>
+    <button class="botao-pixel enviar" type="submit">enviar!</button>
     <p class="aviso-envio" id="aviso-envio" aria-live="polite"></p>
   </form>
 
@@ -307,88 +241,32 @@
 </div>
 
 <script>
-/* ingressos: surgem da direita para a esquerda quando aparecem na tela; o clique e o "passar o mouse"
-   valem só onde o ingresso é visível (lê a transparência de cada imagem), e o de cima na pilha ganha */
+/* cartões: chegam da direita em cascata quando a página abre (ou quando aparecem na tela) e, com o mouse,
+   inclinam em 3D como os cards da home: o ponto sob o cursor vem para a frente, até ANGULO graus */
 (() => {
-  const caixa = document.getElementById('ingressos');
-  const ingressos = [...caixa.querySelectorAll('.ingresso')].sort((a, b) => getComputedStyle(b).zIndex - getComputedStyle(a).zIndex);
-
-  // surgir: quando a parte de cima dos ingressos entra na tela
-  const chega = () => caixa.classList.add('chegou');
+  const caixa = document.getElementById('cartoes'), cartoes = [...caixa.children];
   const vigia = () => {
-    if (!window.__carregou) return;
-    const r = retangulo(ingressos[0]);
-    if (r.top < innerHeight - 80) { chega(); removeEventListener('scroll', vigia); }
+    if (!window.__carregou || retangulo(cartoes[0]).top > innerHeight - 60) return;
+    caixa.classList.add('chegou'); removeEventListener('scroll', vigia);
   };
   addEventListener('scroll', vigia, { passive: true });
   quandoCarregar(vigia);
 
-  // mapa de transparência de cada ingresso (em tamanho menor, basta para saber onde há ingresso)
-  const mapas = new Map();
-  ingressos.forEach(a => {
-    const img = a.querySelector('img');
-    const faz = () => {
-      try {
-        const c = document.createElement('canvas'), k = 4;
-        c.width = Math.ceil(img.naturalWidth / k); c.height = Math.ceil(img.naturalHeight / k);
-        const x = c.getContext('2d', { willReadFrequently: true });
-        x.drawImage(img, 0, 0, c.width, c.height);
-        mapas.set(a, { w: c.width, h: c.height, d: x.getImageData(0, 0, c.width, c.height).data });
-      } catch (_) { /* abrindo o arquivo direto no computador o navegador não deixa ler: vale a caixa inteira */ }
-    };
-    if (img.complete && img.naturalWidth) faz(); else img.addEventListener('load', faz, { once: true });
-  });
-  const acerta = (a, x, y) => {
-    const r = retangulo(a);
-    if (x < r.left || x > r.right || y < r.top || y > r.bottom) return false;
-    const m = mapas.get(a);
-    if (!m) return true;
-    const px = Math.min(m.w - 1, Math.floor((x - r.left) / r.width * m.w));
-    const py = Math.min(m.h - 1, Math.floor((y - r.top) / r.height * m.h));
-    return m.d[(py * m.w + px) * 4 + 3] > 40;
-  };
-  // abaixo do topo do formulário a parte de baixo dos ingressos fica escondida: ali não vale
-  const qual = (x, y) => (caixa.classList.contains('chegou') && y < retangulo(caixa).bottom)
-    ? ingressos.find(a => acerta(a, x, y)) : null;
-
-  // a área de cima dos ingressos (onde eles podem estar) "ouve" o mouse; o resto da página continua normal
-  let ativo = null;
-  // tilt 3D igual ao dos cards da home: o ponto sob o cursor vem para a frente, até ANGULO graus nas bordas
-  const ANGULO = 6;
-  const tiltOk = matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const solta = a => {
-    const img = a.querySelector('img');
-    img.style.transition = 'transform 0.4s ease, translate .5s ease';
-    img.style.setProperty('--rx', '0deg'); img.style.setProperty('--ry', '0deg');
-  };
-  const inclina = (a, x, y) => {
-    if (!tiltOk) return;
-    const img = a.querySelector('img'), r = retangulo(img);
-    const nx = Math.max(-1, Math.min(1, (x - (r.left + r.width / 2)) / (r.width / 2)));
-    const ny = Math.max(-1, Math.min(1, (y - (r.top + r.height / 2)) / (r.height / 2)));
-    img.style.transition = 'transform 0.1s ease-out, translate .5s ease';
-    // embaixo → rotateX positivo; à direita → rotateY negativo (o lado sob o cursor vem para a frente)
-    img.style.setProperty('--rx', (ny * ANGULO).toFixed(2) + 'deg');
-    img.style.setProperty('--ry', (-nx * ANGULO).toFixed(2) + 'deg');
-  };
-  const marca = a => {
-    if (a === ativo) return;
-    if (ativo) { ativo.classList.remove('ativo'); solta(ativo); }
-    ativo = a || null;
-    if (ativo) ativo.classList.add('ativo');
-    document.body.style.cursor = ativo ? 'pointer' : '';
-    if (ativo) document.body.dataset.cursor = 'link'; else delete document.body.dataset.cursor;   // cursor de link do site
-  };
-  addEventListener('pointermove', e => {
-    marca(qual(e.clientX, e.clientY));
-    if (ativo) inclina(ativo, e.clientX, e.clientY);
-  }, { passive: true });
-  addEventListener('scroll', () => marca(null), { passive: true });
-  addEventListener('click', e => {
-    const a = qual(e.clientX, e.clientY);
-    if (!a || e.target.closest('input, textarea, button, header, footer')) return;
-    e.preventDefault();
-    if (a.target === '_blank') window.open(a.href, '_blank', 'noopener'); else location.href = a.href;
+  if (!matchMedia('(hover: hover)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ANGULO = 4;
+  cartoes.forEach(a => {
+    const c = a.querySelector('.corpo');
+    a.addEventListener('pointermove', e => {
+      const r = retangulo(a);
+      const nx = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1));
+      const ny = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1));
+      c.style.transition = 'transform .1s ease-out, translate .5s ease';
+      c.style.setProperty('--rx', (ny * ANGULO).toFixed(2) + 'deg');
+      c.style.setProperty('--ry', (-nx * ANGULO).toFixed(2) + 'deg');
+    }, { passive: true });
+    a.addEventListener('pointerleave', () => {
+      c.style.transition = ''; c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg');
+    });
   });
 })();
 </script>
@@ -401,7 +279,7 @@
   const DESTINO = 'https://formsubmit.co/ajax/mariafontesju@gmail.com';
   const form = document.getElementById('form-contato'), aviso = document.getElementById('aviso-envio');
   const botao = form.querySelector('.enviar');
-  const textoBotao = t => { botao.firstChild.nodeValue = t; };   // mantém os cantinhos de pixel
+  const textoBotao = t => { botao.firstChild.nodeValue = t; };
   let enviado = false;
   form.addEventListener('submit', async e => {
     e.preventDefault();

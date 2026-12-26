@@ -74,6 +74,9 @@
   html:not(.celular) .hero-bg { background: linear-gradient(180deg, #250540 34px, #6C92C7 100%); }
   html:not(.celular) .hero-foto { opacity: .7; }
   html:not(.celular) .hero-fundo { display: none; }
+  /* Figma de 2026-12-26: no computador a parte de baixo é cinza (no celular continua azul, como no "Mobile") */
+  html:not(.celular) .works-bg { background: var(--cinza); }
+  html:not(.celular) .curriculo { --canto: var(--cinza); }
   /* todo coberto pela parte azul: não precisa ser desenhado nem animar */
   html:not(.celular) .topo.coberto { visibility: hidden; }
   html:not(.celular) .topo.coberto .flor-topo { display: none; }
